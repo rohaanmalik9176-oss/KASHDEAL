@@ -1,168 +1,269 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KASHDEAL — Login</title>
-<style>
-:root {
---kd-green: #06291e;
---kd-green-dark: #0b3d2e;
---kd-green-mid: #14533c;
---kd-gold: #d4af37;
---kd-gold-dim: #99752f;
---kd-cream: #f8f6f0;
---kd-text-muted: #c9d6cf;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-body {
-min-height: 100vh;
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 20px;
-background: linear-gradient(160deg, rgba(6, 41, 30, 0.78), rgba(11, 61, 46, 0.72)), url('dal-lake-mountains.jpg') center/cover no-repeat;
-color: var(--kd-cream);
-}
-.login-card {
-width: 100%;
-max-width: 420px;
-background: rgba(6, 41, 30, 0.86);
-backdrop-filter: blur(12px);
--webkit-backdrop-filter: blur(12px);
-border: 1px solid rgba(212, 175, 55, 0.45);
-border-radius: 18px;
-padding: 36px 32px 28px;
-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-}
-.brand-title {
-text-align: center;
-margin-bottom: 28px;
-font-size: 1.8rem;
-letter-spacing: 0.16em;
-font-weight: 700;
-color: var(--kd-gold);
-}
-.brand-subtitle {
-margin-top: 6px;
-font-size: 0.85rem;
-color: var(--kd-text-muted);
-letter-spacing: 0.04em;
-}
-.form-group {
-margin-bottom: 18px;
-}
-label {
-display: block;
-font-size: 0.82rem;
-font-weight: 600;
-color: var(--kd-gold-light);
-margin-bottom: 7px;
-letter-spacing: 0.03em;
-}
-input[type="text"],
-input[type="email"],
-input[type="password"] {
-width: 100%;
-padding: 12px 14px;
-border-radius: 10px;
-border: 1px solid rgba(212, 175, 55, 0.35);
-background: rgba(20, 83, 60, 0.45);
-color: var(--kd-cream);
-font-size: 0.95rem;
-outline: none;
-transition: border-color 0.2s, box-shadow 0.2s;
-}
-input::placeholder {
-color: rgba(201, 214, 207, 0.65);
-}
-input:focus {
-border-color: var(--kd-gold);
-box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-}
-.form-options {
-display: flex;
-align-items: center;
-justify-content: space-between;
-font-size: 0.82rem;
-margin: 4px 0 22px;
-color: var(--kd-text-muted);
-gap: 7px;
-cursor: pointer;
-}
-.remember input {
-accent-color: var(--kd-gold);
-}
-.forgot-link {
-color: var(--kd-gold-light);
-text-decoration: none;
-}
-.forgot-link:hover {
-text-decoration: underline;
-}
-.btn-login {
-width: 100%;
-padding: 13px;
-border: none;
-border-radius: 10px;
-background: linear-gradient(135deg, var(--kd-gold), var(--kd-gold-dim));
-color: var(--kd-green-dark);
-font-size: 0.98rem;
-font-weight: 700;
-letter-spacing: 0.06em;
-cursor: pointer;
-transition: transform 0.15s, filter 0.2s;
-}
-.btn-login:hover {
-filter: brightness(1.06);
-transform: translateY(-1px);
-}
-.founder-footer {
-margin-top: 26px;
-padding-top: 16px;
-border-top: 1px solid rgba(212, 175, 55, 0.25);
-text-align: center;
-font-size: 0.72rem;
-text-transform: uppercase;
-letter-spacing: 0.12em;
-color: var(--kd-text-muted);
-}
-.signature-name {
-margin-top: 4px;
-font-family: Georgia, 'Times New Roman', serif;
-font-style: italic;
-font-size: 1.15rem;
-color: var(--kd-gold);
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KASHDEAL™ — The Treasures of Kashmir</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --border: #334155;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.4px; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    button.primary:hover { background: var(--accent-dark); }
+    main { max-width: 1040px; margin: 24px auto; padding: 0 16px 48px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .price { color: var(--accent); font-weight: 700; font-size: 1.05rem; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+    }
+    .msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--ok);
+      display: none;
+    }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  </style>
 </head>
 <body>
-<main class="login-card" role="main" aria-label="KASHDEAL Login">
-<header class="brand-header">
-<h1 class="brand-title">KASHDEAL</h1>
-<div class="brand-subtitle">Sign in to your KASHDEAL account</div>
-</header>
-<form action="/login" method="POST">
-<div class="form-group">
-<label for="email">Email or Username</label>
-<input type="text" id="email" name="email" placeholder="you@example.com" required />
-</div>
-<div class="form-group">
-<label for="password">Password</label>
-<input type="password" id="password" name="password" placeholder="Enter your password" required />
-</div>
-<div class="form-options">
-<label class="remember">
-<input type="checkbox" name="remember" /> Remember me
-</label>
-<a href="/forgot-password" class="forgot-link">Forgot Password?</a>
-</div>
-<button type="submit" class="btn-login">SIGN IN</button>
-</form>
-<footer class="founder-footer">
-<p class="signature-label">Founder</p>
-<p class="signature-name">Rohan Muzaffar</p>
-</footer>
-</main>
+  <header>
+    <div class="brand">KASHDEAL<span>™</span> <small style="color:var(--muted);font-weight:500;">Baramulla, J&amp;K</small></div>
+    <nav>
+      <button type="button" onclick="switchView('shop')">Shop</button>
+      <button type="button" onclick="switchView('cart')">Cart (<span id="cartCount">0</span>)</button>
+      <button type="button" onclick="switchView('login')">Sign In</button>
+      <button type="button" onclick="switchView('seller')">Seller PIN</button>
+      <button type="button" onclick="switchView('admin')">Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SHOP VIEW -->
+    <section id="view-shop" class="view active">
+      <h1>The Treasures of Kashmir</h1>
+      <p style="color:var(--muted);">Curated by Rohan Malik • Direct WhatsApp ordering enabled.</p>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- CART VIEW -->
+    <section id="view-cart" class="view">
+      <h2>Your Cart</h2>
+      <div class="card" id="cartList"></div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="primary" onclick="orderWhatsApp()">Order on WhatsApp</button>
+        <button type="button" onclick="clearCart()">Clear Cart</button>
+      </div>
+    </section>
+
+    <!-- LOGIN VIEW (no /login redirect) -->
+    <section id="view-login" class="view">
+      <div class="card" style="max-width:420px;">
+        <h2>Sign In</h2>
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" required placeholder="demo@kashdeal.in" />
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" required placeholder="••••••••" />
+          <button type="submit" class="primary">SIGN IN</button>
+        </form>
+        <div id="loginMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- SELLER PIN VIEW -->
+    <section id="view-seller" class="view">
+      <div class="card" style="max-width:420px;">
+        <h2>Seller Panel</h2>
+        <form onsubmit="handlePin(event, 'seller')">
+          <label for="sellerPin">Seller PIN (Default: 1234)</label>
+          <input id="sellerPin" type="password" maxlength="6" required placeholder="1234" />
+          <button type="submit" class="primary">Unlock Seller</button>
+        </form>
+        <div id="sellerMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="view-admin" class="view">
+      <div class="card" style="max-width:420px;">
+        <h2>Admin Panel</h2>
+        <form onsubmit="handlePin(event, 'admin')">
+          <label for="adminPin">Admin PIN (9999)</label>
+          <input id="adminPin" type="password" maxlength="6" required placeholder="9999" />
+          <button type="submit" class="primary">Unlock Admin</button>
+        </form>
+        <div id="adminMsg" class="msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const WHATSAPP_NUMBER = "919999999999";
+    const SELLER_PIN = "1234";
+    const ADMIN_PIN = "9999";
+
+    const PRODUCTS = [
+      { id: 1, name: "Kani Pashmina Shawl", price: 8500 },
+      { id: 2, name: "Mogra Kashmiri Saffron (2g)", price: 1450 },
+      { id: 3, name: "Walnut Wood Jewelry Box", price: 2200 },
+      { id: 4, name: "Kahwa Brass Samovar Set", price: 4900 }
+    ];
+
+    let cart = [];
+
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById("view-" + name);
+      if (target) target.classList.add("active");
+      if (name === "cart") renderCart();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = PRODUCTS.map(p => `
+        <div class="card">
+          <h3>${p.name}</h3>
+          <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
+          <button type="button" class="primary" style="margin-top:12px;" onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = PRODUCTS.find(p => p.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      updateCartCount();
+    }
+
+    function updateCartCount() {
+      const total = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cartCount").textContent = total;
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartList");
+      if (!cart.length) {
+        box.innerHTML = "<p style='color:var(--muted);'>Cart khali hai.</p>";
+        return;
+      }
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      box.innerHTML =
+        cart.map(i => `<div class="row"><span>${i.name} × ${i.qty}</span><strong>₹${(i.price * i.qty).toLocaleString("en-IN")}</strong></div>`).join("") +
+        `<div class="row"><strong>Total</strong><strong>₹${total.toLocaleString("en-IN")}</strong></div>`;
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartCount();
+      renderCart();
+    }
+
+    function orderWhatsApp() {
+      if (!cart.length) {
+        alert("Pehle cart mein koi item add karein.");
+        return;
+      }
+      const lines = cart.map(i => `- ${i.name} x${i.qty} (₹${i.price * i.qty})`);
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const text = encodeURIComponent(`KASHDEAL™ Order:\n${lines.join("\n")}\nTotal: ₹${total}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener");
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const box = document.getElementById("loginMsg");
+      box.style.display = "block";
+      box.textContent = `Signed in as ${email} (demo session active — no 404 redirect).`;
+    }
+
+    function handlePin(e, role) {
+      e.preventDefault();
+      const inputId = role === "seller" ? "sellerPin" : "adminPin";
+      const msgId = role === "seller" ? "sellerMsg" : "adminMsg";
+      const expected = role === "seller" ? SELLER_PIN : ADMIN_PIN;
+      const entered = document.getElementById(inputId).value.trim();
+      const box = document.getElementById(msgId);
+      box.style.display = "block";
+      if (entered === expected) {
+        box.style.borderColor = "#10b981";
+        box.textContent = `${role.toUpperCase()} panel unlocked.`;
+      } else {
+        box.style.borderColor = "#ef4444";
+        box.textContent = "Galat PIN. Dobara try karein.";
+      }
+    }
+
+    renderProducts();
+    updateCartCount();
+  </script>
 </body>
 </html>
