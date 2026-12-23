@@ -811,4 +811,255 @@
 
     function renderAdminState() {
       document.getElementById('a
+                                    document.getElementById('adminLockBox').style.display = adminUnlocked ? 'none' : 'block';
+      document.getElementById('adminDashboard').style.display = adminUnlocked ? 'block' : 'none';
+      if (adminUnlocked) renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      const revenue = orders.reduce((s, o) => s + o.total, 0);
+      const inStockCount = sellerProducts.filter(p => p.inStock !== false).length;
+      const prof = readStorage('kashdeal_profile', {});
+      document.getElementById('adminSellerPinInput').value = sellerPin;
+
+      document.getElementById('adminStats').innerHTML = `
+        <div class="panel" style="margin:0; text-align:center; padding:14px;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">GMV / Revenue</div>
+          <div style="font-size:1.2rem; font-weight:800; color:var(--emerald);">₹${revenue.toLocaleString()}</div>
+        </div>
+        <div class="panel" style="margin:0; text-align:center; padding:14px;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">Total Orders</div>
+          <div style="font-size:1.2rem; font-weight:800; color:var(--emerald);">${orders.length}</div>
+        </div>
+        <div class="panel" style="margin:0; text-align:center; padding:14px;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">Active SKUs</div>
+          <div style="font-size:1.2rem; font-weight:800; color:var(--emerald);">${inStockCount}/${sellerProducts.length}</div>
+        </div>
+        <div class="panel" style="margin:0; text-align:center; padding:14px;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">Saved Buyer</div>
+          <div style="font-size:1rem; font-weight:800; color:var(--emerald);">${prof.name || 'Guest'}</div>
+        </div>
+      `;
+
+      document.getElementById('adminOrdersList').innerHTML = orders.map((o, i) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+          <div>
+            <strong>Order #${o.id}</strong> — ₹${o.total.toLocaleString()}<br>
+            <span style="font-size:0.8rem; color:var(--text-muted);">${o.name || 'Guest'} • ${o.address || 'No address'}</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <select class="form-control" style="width:auto; padding:6px 8px;" data-order-status="${i}">
+              <option value="Pending" ${(o.status || 'Pending') === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option value="Packed" ${o.status === 'Packed' ? 'selected' : ''}>Packed</option>
+              <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
+              <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+            </select>
+            <button type="button" class="add-btn" style="background:var(--danger);" data-del-order="${i}">Delete</button>
+          </div>
+        </div>
+      `).join('') || '<p>No orders in system.</p>';
+    }
+
+    document.addEventListener('click', (e) => {
+      const viewEl = e.target.closest('[data-view]');
+      if (viewEl) { switchView(viewEl.dataset.view); return; }
+
+      const catEl = e.target.closest('[data-cat]');
+      if (catEl) { selectedCategory = catEl.dataset.cat; renderCategoryPills(); filterProducts(); return; }
+
+      const openCatEl = e.target.closest('[data-open-cat]');
+      if (openCatEl) { selectedCategory = openCatEl.dataset.openCat; renderCategoryPills(); filterProducts(); switchView('home'); return; }
+
+      const detailEl = e.target.closest('[data-detail]');
+      if (detailEl) { openProductModal(Number(detailEl.dataset.detail)); return; }
+
+      const addEl = e.target.closest('[data-add]');
+      if (addEl) { addToCart(Number(addEl.dataset.add)); return; }
+
+      const incEl = e.target.closest('[data-qty-inc]');
+      if (incEl) {
+        const item = cart.find(i => i.id === Number(incEl.dataset.qtyInc));
+        if (item) { item.qty += 1; writeStorage('kashdeal_cart', cart); updateCartBadge(); renderCart(); }
+        return;
+      }
+      const decEl = e.target.closest('[data-qty-dec]');
+      if (decEl) {
+        const id = Number(decEl.dataset.qtyDec);
+        const item = cart.find(i => i.id === id);
+        if (item) {
+          item.qty -= 1;
+          if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+          writeStorage('kashdeal_cart', cart); updateCartBadge(); renderCart();
+        }
+        return;
+      }
+      const remEl = e.target.closest('[data-cart-rem]');
+      if (remEl) {
+        cart = cart.filter(i => i.id !== Number(remEl.dataset.cartRem));
+        writeStorage('kashdeal_cart', cart); updateCartBadge(); renderCart(); return;
+      }
+
+      const stockBtn = e.target.closest('[data-toggle-stock]');
+      if (stockBtn) {
+        const p = sellerProducts.find(item => item.id === Number(stockBtn.dataset.toggleStock));
+        if (p) {
+          p.inStock = p.inStock === false;
+          writeStorage('kashdeal_products', sellerProducts);
+          filterProducts(); renderSellerDashboard();
+          showToast(p.inStock ? 'Marked In Stock' : 'Marked Out of Stock');
+        }
+        return;
+      }
+      const delBtn = e.target.closest('[data-del-prod]');
+      if (delBtn) {
+        sellerProducts = sellerProducts.filter(p => p.id !== Number(delBtn.dataset.delProd));
+        writeStorage('kashdeal_products', sellerProducts);
+        filterProducts(); renderSellerDashboard();
+        showToast('Product deleted');
+        return;
+      }
+      const delOrderBtn = e.target.closest('[data-del-order]');
+      if (delOrderBtn) {
+        orders.splice(Number(delOrderBtn.dataset.delOrder), 1);
+        writeStorage('kashdeal_orders', orders);
+        renderAdminDashboard();
+        renderSellerDashboard();
+        showToast('Order removed');
+        return;
+      }
+
+      if (e.target.id === 'placeOrderBtn') {
+        const o = createOrderRecord();
+        if (o) showToast('Order #' + o.id + ' placed (COD)');
+        return;
+      }
+      if (e.target.id === 'waOrderBtn') {
+        const o = createOrderRecord();
+        if (o) {
+          const msg = encodeURIComponent(`Assalamu Alaikum! New KASHDEAL Order #${o.id}\nItems: ${o.itemsSummary}\nTotal: ₹${o.total}\nName: ${o.name}\nPhone: ${o.phone}\nAddress: ${o.address}`);
+          window.open(`https://wa.me/919999999999?text=${msg}`, '_blank');
+          showToast('Order #' + o.id + ' saved & opened in WhatsApp');
+        }
+        return;
+      }
+      if (e.target.id === 'resetCatalogBtn') {
+        sellerProducts = DEFAULT_PRODUCTS.map(p => ({ ...p }));
+        writeStorage('kashdeal_products', sellerProducts);
+        filterProducts();
+        renderSellerDashboard();
+        renderAdminDashboard();
+        showToast('Default catalog restored');
+        return;
+      }
+      if (e.target.id === 'clearOrdersBtn') {
+        orders = [];
+        writeStorage('kashdeal_orders', orders);
+        renderAdminDashboard();
+        renderSellerDashboard();
+        showToast('All orders cleared');
+        return;
+      }
+      if (e.target.id === 'modalCloseBtn' || e.target.id === 'productModal') {
+        document.getElementById('productModal').classList.remove('open');
+        return;
+      }
+      if (e.target.id === 'modalAddBtn' && activeModalProductId !== null) {
+        addToCart(activeModalProductId);
+        document.getElementById('productModal').classList.remove('open');
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-order-status]');
+      if (!sel) return;
+      const idx = Number(sel.dataset.orderStatus);
+      if (!orders[idx]) return;
+      orders[idx].status = sel.value;
+      writeStorage('kashdeal_orders', orders);
+      if (sellerUnlocked) renderSellerDashboard();
+      if (adminUnlocked) renderAdminDashboard();
+      showToast('Order status updated to ' + sel.value);
+    });
+
+    document.getElementById('sellerPinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (document.getElementById('sellerPinInput').value.trim() === String(sellerPin)) {
+        sellerUnlocked = true;
+        document.getElementById('sellerPinInput').value = '';
+        renderSellerState();
+        showToast('Seller Portal unlocked');
+      } else {
+        showToast('Wrong Seller PIN');
+      }
+    });
+    document.getElementById('sellerLogoutBtn').addEventListener('click', () => {
+      sellerUnlocked = false;
+      renderSellerState();
+      showToast('Seller Portal locked');
+    });
+
+    document.getElementById('adminPinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (document.getElementById('adminPinInput').value.trim() === '9999') {
+        adminUnlocked = true;
+        document.getElementById('adminPinInput').value = '';
+        renderAdminState();
+        showToast('Admin Panel unlocked');
+      } else {
+        showToast('Wrong Admin PIN (Demo: 9999)');
+      }
+    });
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      adminUnlocked = false;
+      renderAdminState();
+      showToast('Admin Panel locked');
+    });
+    document.getElementById('adminSettingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nextPin = document.getElementById('adminSellerPinInput').value.trim();
+      if (nextPin.length < 4) { showToast('PIN must be at least 4 characters'); return; }
+      sellerPin = nextPin;
+      writeStorage('kashdeal_seller_pin', sellerPin);
+      showToast('Seller PIN updated');
+    });
+
+    document.getElementById('sellerProductForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('spName').value.trim();
+      const category = document.getElementById('spCategory').value;
+      const price = Number(document.getElementById('spPrice').value);
+      const desc = document.getElementById('spDesc').value.trim() || 'Authentic Kashmiri product crafted by local artisans.';
+      const img = document.getElementById('spImg').value.trim() || 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80';
+      sellerProducts.unshift({ id: Date.now(), name, category, price, desc, inStock: true, img });
+      writeStorage('kashdeal_products', sellerProducts);
+      e.target.reset();
+      filterProducts();
+      renderSellerDashboard();
+      showToast('Product added!');
+    });
+
+    document.getElementById('togglePwdBtn').addEventListener('click', (e) => {
+      const inp = document.getElementById('password');
+      const isPwd = inp.type === 'password';
+      inp.type = isPwd ? 'text' : 'password';
+      e.target.textContent = isPwd ? 'Hide' : 'Show';
+    });
+    document.getElementById('exploreBtn').addEventListener('click', () => {
+      document.getElementById('shop-section').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('searchInput').addEventListener('input', filterProducts);
+    document.getElementById('profileForm').addEventListener('submit', saveProfile);
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Signed in');
+      switchView('home');
+    });
+
+    renderCategoryPills();
+    filterProducts();
+    updateCartBadge();
+  </script>
+</body>
+</html>
+
             
