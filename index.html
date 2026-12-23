@@ -6,16 +6,19 @@
   <title>KASHDEAL™ — The Treasures of Kashmir</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #0b1120;
+      --card: #152036;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #f59e0b;
-      --accent-dark: #d97706;
-      --border: #334155;
+      --accent-hover: #d97706;
+      --border: #2a3a58;
       --ok: #10b981;
+      --err: #ef4444;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -23,22 +26,32 @@
       color: var(--text);
       line-height: 1.5;
     }
+
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
       padding: 14px 20px;
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(11, 17, 32, 0.95);
       border-bottom: 1px solid var(--border);
     }
-    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.4px; }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
     .brand span { color: var(--accent); }
+    .brand small { color: var(--muted); font-weight: 500; margin-left: 6px; }
+
     nav { display: flex; flex-wrap: wrap; gap: 8px; }
+
     button {
       cursor: pointer;
       border: 1px solid var(--border);
@@ -48,51 +61,114 @@
       border-radius: 8px;
       font-weight: 600;
     }
+
+    button:hover { border-color: var(--accent); }
+
     button.primary {
       background: var(--accent);
-      color: #0f172a;
+      color: #0b1120;
       border-color: var(--accent);
     }
-    button.primary:hover { background: var(--accent-dark); }
-    main { max-width: 1040px; margin: 24px auto; padding: 0 16px 48px; }
+
+    button.primary:hover { background: var(--accent-hover); }
+
+    main {
+      max-width: 1060px;
+      margin: 24px auto;
+      padding: 0 16px 56px;
+    }
+
     .view { display: none; }
     .view.active { display: block; }
+
+    .hero {
+      background: linear-gradient(135deg, #172540, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    .hero p { margin: 0; color: var(--muted); }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 16px;
-      margin-top: 16px;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 18px;
     }
-    .price { color: var(--accent); font-weight: 700; font-size: 1.05rem; }
-    input, select {
+
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .price { color: var(--accent); font-weight: 800; font-size: 1.1rem; }
+
+    label { display: block; font-size: 0.92rem; color: var(--muted); }
+
+    input {
       width: 100%;
       padding: 10px 12px;
-      margin: 6px 0 12px;
+      margin: 6px 0 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: #0f172a;
+      background: #0b1120;
       color: var(--text);
     }
+
     .msg {
-      margin-top: 12px;
+      margin-top: 14px;
       padding: 10px 12px;
       border-radius: 8px;
-      background: rgba(16, 185, 129, 0.15);
+      background: rgba(16, 185, 129, 0.14);
       border: 1px solid var(--ok);
       display: none;
+      font-size: 0.95rem;
     }
-    .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+
+    .msg.error {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: var(--err);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">KASHDEAL<span>™</span> <small style="color:var(--muted);font-weight:500;">Baramulla, J&amp;K</small></div>
+    <div class="brand">
+      KASHDEAL<span>™</span>
+      <small>Srinagar &amp; Baramulla, J&amp;K</small>
+    </div>
     <nav>
       <button type="button" onclick="switchView('shop')">Shop</button>
       <button type="button" onclick="switchView('cart')">Cart (<span id="cartCount">0</span>)</button>
@@ -105,8 +181,11 @@
   <main>
     <!-- SHOP VIEW -->
     <section id="view-shop" class="view active">
-      <h1>The Treasures of Kashmir</h1>
-      <p style="color:var(--muted);">Curated by Rohan Malik • Direct WhatsApp ordering enabled.</p>
+      <div class="hero">
+        <div class="status-pill" id="sessionStatus">Guest Mode</div>
+        <h1>The Treasures of Kashmir</h1>
+        <p>Handpicked crafts, saffron, and heritage goods — single-file app with instant WhatsApp ordering.</p>
+      </div>
       <div class="grid" id="productGrid"></div>
     </section>
 
@@ -114,34 +193,36 @@
     <section id="view-cart" class="view">
       <h2>Your Cart</h2>
       <div class="card" id="cartList"></div>
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+      <div class="actions">
         <button type="button" class="primary" onclick="orderWhatsApp()">Order on WhatsApp</button>
         <button type="button" onclick="clearCart()">Clear Cart</button>
       </div>
     </section>
 
-    <!-- LOGIN VIEW (no /login redirect) -->
+    <!-- LOGIN VIEW -->
     <section id="view-login" class="view">
       <div class="card" style="max-width:420px;">
         <h2>Sign In</h2>
         <form id="loginForm" onsubmit="handleLogin(event)">
           <label for="loginEmail">Email</label>
           <input id="loginEmail" type="email" required placeholder="demo@kashdeal.in" />
+
           <label for="loginPass">Password</label>
           <input id="loginPass" type="password" required placeholder="••••••••" />
+
           <button type="submit" class="primary">SIGN IN</button>
         </form>
         <div id="loginMsg" class="msg"></div>
       </div>
     </section>
 
-    <!-- SELLER PIN VIEW -->
+    <!-- SELLER VIEW -->
     <section id="view-seller" class="view">
       <div class="card" style="max-width:420px;">
         <h2>Seller Panel</h2>
         <form onsubmit="handlePin(event, 'seller')">
-          <label for="sellerPin">Seller PIN (Default: 1234)</label>
-          <input id="sellerPin" type="password" maxlength="6" required placeholder="1234" />
+          <label for="sellerPin">Seller PIN (Demo: 1234)</label>
+          <input id="sellerPin" type="password" inputmode="numeric" maxlength="6" required placeholder="1234" />
           <button type="submit" class="primary">Unlock Seller</button>
         </form>
         <div id="sellerMsg" class="msg"></div>
@@ -153,8 +234,8 @@
       <div class="card" style="max-width:420px;">
         <h2>Admin Panel</h2>
         <form onsubmit="handlePin(event, 'admin')">
-          <label for="adminPin">Admin PIN (9999)</label>
-          <input id="adminPin" type="password" maxlength="6" required placeholder="9999" />
+          <label for="adminPin">Admin PIN (Demo: 9999)</label>
+          <input id="adminPin" type="password" inputmode="numeric" maxlength="6" required placeholder="9999" />
           <button type="submit" class="primary">Unlock Admin</button>
         </form>
         <div id="adminMsg" class="msg"></div>
@@ -168,55 +249,64 @@
     const ADMIN_PIN = "9999";
 
     const PRODUCTS = [
-      { id: 1, name: "Kani Pashmina Shawl", price: 8500 },
-      { id: 2, name: "Mogra Kashmiri Saffron (2g)", price: 1450 },
-      { id: 3, name: "Walnut Wood Jewelry Box", price: 2200 },
-      { id: 4, name: "Kahwa Brass Samovar Set", price: 4900 }
+      { id: 1, name: "Kani Pashmina Shawl", origin: "Kashmir Handloom", price: 8500 },
+      { id: 2, name: "Mogra Kashmiri Saffron (2g)", origin: "Pampore Harvest", price: 1450 },
+      { id: 3, name: "Walnut Wood Jewelry Box", origin: "Srinagar Carving", price: 2200 },
+      { id: 4, name: "Kahwa Brass Samovar Set", origin: "Traditional Metalwork", price: 4900 }
     ];
 
     let cart = [];
 
     function switchView(name) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".view").forEach((el) => el.classList.remove("active"));
       const target = document.getElementById("view-" + name);
       if (target) target.classList.add("active");
       if (name === "cart") renderCart();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderProducts() {
       const grid = document.getElementById("productGrid");
-      grid.innerHTML = PRODUCTS.map(p => `
+      grid.innerHTML = PRODUCTS.map((p) => `
         <div class="card">
           <h3>${p.name}</h3>
+          <div class="meta">${p.origin}</div>
           <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
-          <button type="button" class="primary" style="margin-top:12px;" onclick="addToCart(${p.id})">Add to Cart</button>
+          <div class="actions">
+            <button type="button" class="primary" onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>
         </div>
       `).join("");
     }
 
     function addToCart(id) {
-      const item = PRODUCTS.find(p => p.id === id);
+      const item = PRODUCTS.find((p) => p.id === id);
       if (!item) return;
-      const existing = cart.find(c => c.id === id);
+      const existing = cart.find((c) => c.id === id);
       if (existing) existing.qty += 1;
       else cart.push({ ...item, qty: 1 });
       updateCartCount();
     }
 
     function updateCartCount() {
-      const total = cart.reduce((sum, i) => sum + i.qty, 0);
-      document.getElementById("cartCount").textContent = total;
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = count;
     }
 
     function renderCart() {
       const box = document.getElementById("cartList");
       if (!cart.length) {
-        box.innerHTML = "<p style='color:var(--muted);'>Cart khali hai.</p>";
+        box.innerHTML = "<p class='meta' style='margin:0;'>Cart khali hai. Shop se koi item add karein.</p>";
         return;
       }
-      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       box.innerHTML =
-        cart.map(i => `<div class="row"><span>${i.name} × ${i.qty}</span><strong>₹${(i.price * i.qty).toLocaleString("en-IN")}</strong></div>`).join("") +
+        cart.map((item) => `
+          <div class="row">
+            <span>${item.name} × ${item.qty}</span>
+            <strong>₹${(item.price * item.qty).toLocaleString("en-IN")}</strong>
+          </div>
+        `).join("") +
         `<div class="row"><strong>Total</strong><strong>₹${total.toLocaleString("en-IN")}</strong></div>`;
     }
 
@@ -231,34 +321,36 @@
         alert("Pehle cart mein koi item add karein.");
         return;
       }
-      const lines = cart.map(i => `- ${i.name} x${i.qty} (₹${i.price * i.qty})`);
+      const lines = cart.map((i) => `- ${i.name} x${i.qty} (₹${i.price * i.qty})`);
       const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
       const text = encodeURIComponent(`KASHDEAL™ Order:\n${lines.join("\n")}\nTotal: ₹${total}`);
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener");
     }
 
-    function handleLogin(e) {
-      e.preventDefault();
+    function handleLogin(event) {
+      event.preventDefault();
       const email = document.getElementById("loginEmail").value.trim();
-      const box = document.getElementById("loginMsg");
-      box.style.display = "block";
-      box.textContent = `Signed in as ${email} (demo session active — no 404 redirect).`;
+      const msg = document.getElementById("loginMsg");
+      msg.classList.remove("error");
+      msg.style.display = "block";
+      msg.textContent = `Signed in as ${email} (demo mode — 404 redirect fixed).`;
+      document.getElementById("sessionStatus").textContent = `Signed in: ${email}`;
     }
 
-    function handlePin(e, role) {
-      e.preventDefault();
-      const inputId = role === "seller" ? "sellerPin" : "adminPin";
-      const msgId = role === "seller" ? "sellerMsg" : "adminMsg";
+    function handlePin(event, role) {
+      event.preventDefault();
+      const input = document.getElementById(role === "seller" ? "sellerPin" : "adminPin");
+      const msg = document.getElementById(role === "seller" ? "sellerMsg" : "adminMsg");
       const expected = role === "seller" ? SELLER_PIN : ADMIN_PIN;
-      const entered = document.getElementById(inputId).value.trim();
-      const box = document.getElementById(msgId);
-      box.style.display = "block";
-      if (entered === expected) {
-        box.style.borderColor = "#10b981";
-        box.textContent = `${role.toUpperCase()} panel unlocked.`;
+      msg.style.display = "block";
+
+      if (input.value.trim() === expected) {
+        msg.classList.remove("error");
+        msg.textContent = `${role.toUpperCase()} panel unlocked.`;
+        document.getElementById("sessionStatus").textContent = `${role.toUpperCase()} Mode`;
       } else {
-        box.style.borderColor = "#ef4444";
-        box.textContent = "Galat PIN. Dobara try karein.";
+        msg.classList.add("error");
+        msg.textContent = "Galat PIN. Dobara try karein.";
       }
     }
 
