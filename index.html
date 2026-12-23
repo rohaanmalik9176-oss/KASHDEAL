@@ -18,6 +18,7 @@
       --text-muted: #5a6b63;
       --border: #dfe6e1;
       --success: #1b7a43;
+      --danger: #c0392b;
       --shadow: 0 8px 24px rgba(3, 33, 20, 0.08);
       --radius: 16px;
     }
@@ -34,86 +35,36 @@
     h1, h2, h3, .brand-font { font-family: 'Playfair Display', serif; }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: var(--emerald-dark);
-      color: var(--white);
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--emerald-dark); color: var(--white);
       border-bottom: 2px solid var(--gold);
       box-shadow: 0 4px 16px rgba(0,0,0,0.2);
     }
     .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 1200px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--white);
-      cursor: pointer;
-    }
-    .brand-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--gold);
-      line-height: 1;
-    }
-    .brand-sub {
-      font-size: 0.68rem;
-      color: #d7e3dc;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-    .desktop-nav {
-      display: none;
-      gap: 18px;
-      align-items: center;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--white); cursor: pointer; }
+    .brand-title { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.5px; color: var(--gold); line-height: 1; }
+    .brand-sub { font-size: 0.66rem; color: #d7e3dc; letter-spacing: 1px; text-transform: uppercase; }
+    .desktop-nav { display: none; gap: 16px; align-items: center; }
     .desktop-nav button {
-      color: #e6efe9;
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      padding: 4px 2px;
+      color: #e6efe9; background: none; border: none; font-family: inherit;
+      font-size: 0.88rem; font-weight: 500; cursor: pointer; padding: 4px 2px;
     }
-    .desktop-nav button:hover,
-    .desktop-nav button.active { color: var(--gold); }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .desktop-nav button:hover, .desktop-nav button.active { color: var(--gold); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .icon-btn {
-      background: var(--emerald);
-      color: var(--gold);
+      background: var(--emerald); color: var(--gold);
       border: 1px solid rgba(240,190,56,0.4);
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      padding: 7px 11px; border-radius: 10px; cursor: pointer;
+      font-weight: 600; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 5px;
     }
-    .icon-btn:hover { background: var(--gold); color: var(--emerald-dark); }
+    .icon-btn:hover, .icon-btn.active { background: var(--gold); color: var(--emerald-dark); }
     .badge {
-      background: var(--gold);
-      color: var(--emerald-dark);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 99px;
+      background: var(--gold); color: var(--emerald-dark);
+      font-size: 0.72rem; font-weight: 800; padding: 2px 6px; border-radius: 99px;
     }
 
     .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
@@ -126,140 +77,91 @@
 
     .hero {
       background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
-      color: var(--white);
-      border-radius: 20px;
-      padding: 28px 22px;
-      margin-bottom: 22px;
-      border: 1px solid rgba(240,190,56,0.35);
-      box-shadow: var(--shadow);
+      color: var(--white); border-radius: 20px; padding: 28px 22px; margin-bottom: 22px;
+      border: 1px solid rgba(240,190,56,0.35); box-shadow: var(--shadow);
     }
     .hero-tag {
-      display: inline-block;
-      background: rgba(240,190,56,0.16);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 4px 12px;
-      border-radius: 99px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+      display: inline-block; background: rgba(240,190,56,0.16); color: var(--gold);
+      border: 1px solid var(--gold); padding: 4px 12px; border-radius: 99px;
+      font-size: 0.75rem; font-weight: 600; margin-bottom: 12px;
     }
     .hero h1 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 10px; }
     .hero h1 span { color: var(--gold); }
     .hero p { color: #dce6e0; font-size: 0.95rem; max-width: 600px; margin-bottom: 18px; }
     .btn-gold {
-      background: var(--gold);
-      color: var(--emerald-dark);
-      border: none;
-      padding: 11px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.92rem;
+      background: var(--gold); color: var(--emerald-dark); border: none;
+      padding: 11px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.92rem;
     }
     .btn-emerald {
-      background: var(--emerald);
-      color: var(--white);
-      border: none;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--emerald); color: var(--white); border: none;
+      padding: 10px 18px; border-radius: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-danger {
+      background: var(--danger); color: var(--white); border: none;
+      padding: 10px 16px; border-radius: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-whatsapp {
+      background: #25D366; color: #ffffff; border: none;
+      padding: 11px 18px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.92rem;
+      width: 100%; margin-top: 8px;
     }
 
     .search-filter-bar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
     .search-input {
-      width: 100%;
-      padding: 12px 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      outline: none;
-      background: var(--white);
+      width: 100%; padding: 12px 16px; border: 1.5px solid var(--border);
+      border-radius: 12px; outline: none; background: var(--white);
     }
     .category-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .pill {
-      white-space: nowrap;
-      padding: 8px 14px;
-      border-radius: 99px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--emerald-dark);
+      white-space: nowrap; padding: 8px 14px; border-radius: 99px; background: var(--white);
+      border: 1px solid var(--border); font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; color: var(--emerald-dark);
     }
-    .pill.active, .pill:hover {
-      background: var(--emerald);
-      color: var(--gold);
-      border-color: var(--emerald);
-    }
+    .pill.active, .pill:hover { background: var(--emerald); color: var(--gold); border-color: var(--emerald); }
 
     .section-title { font-size: 1.45rem; color: var(--emerald-dark); margin-bottom: 14px; }
     .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
     .card {
-      background: var(--white);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background: var(--white); border-radius: var(--radius); border: 1px solid var(--border);
+      overflow: hidden; display: flex; flex-direction: column;
     }
-    .card-img-wrap { height: 150px; background: #e9eee9; position: relative; }
+    .card-img-wrap { height: 150px; background: #e9eee9; position: relative; cursor: pointer; }
     .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .cat-tag {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(3, 33, 20, 0.85);
-      color: var(--gold);
-      font-size: 0.68rem;
-      padding: 3px 8px;
-      border-radius: 99px;
+      position: absolute; top: 8px; left: 8px; background: rgba(3, 33, 20, 0.85);
+      color: var(--gold); font-size: 0.68rem; padding: 3px 8px; border-radius: 99px;
     }
     .card-body { padding: 12px; display: flex; flex-direction: column; flex: 1; }
-    .card-title { font-size: 0.95rem; font-weight: 700; color: var(--emerald-dark); margin-bottom: 4px; }
+    .card-title { font-size: 0.95rem; font-weight: 700; color: var(--emerald-dark); margin-bottom: 4px; cursor: pointer; }
     .card-stock { font-size: 0.75rem; color: var(--success); font-weight: 600; margin-bottom: 8px; }
-    .card-price-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
-    .price { font-size: 1.05rem; font-weight: 800; color: var(--emerald); }
+    .card-stock.out { color: var(--danger); }
+    .card-price-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .price { font-size: 1.02rem; font-weight: 800; color: var(--emerald); }
     .add-btn {
-      background: var(--emerald);
-      color: var(--white);
-      border: none;
-      padding: 7px 10px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      cursor: pointer;
+      background: var(--emerald); color: var(--white); border: none;
+      padding: 7px 10px; border-radius: 10px; font-size: 0.78rem; cursor: pointer;
     }
+    .add-btn:disabled { background: #9aa8a1; cursor: not-allowed; }
 
     .panel {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 20px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
+      background: var(--white); border-radius: var(--radius); padding: 20px;
+      border: 1px solid var(--border); margin-bottom: 16px;
     }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); font-weight: 800; cursor: pointer; color: var(--emerald-dark);
+    }
+
     .founder-card {
       background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
-      color: var(--white);
-      border: 1.5px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 22px;
-      text-align: center;
-      margin-bottom: 18px;
+      color: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
+      padding: 22px; text-align: center; margin-bottom: 18px;
     }
     .founder-avatar {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: var(--emerald-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      font-family: 'Playfair Display', serif;
+      width: 78px; height: 78px; border-radius: 50%; background: var(--gold);
+      color: var(--emerald-dark); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; font-family: 'Playfair Display', serif;
     }
     .founder-card h3 { color: var(--gold); font-size: 1.4rem; }
     .founder-role { font-size: 0.9rem; color: #e2ece6; font-weight: 600; }
@@ -267,93 +169,64 @@
     .form-group { margin-bottom: 12px; text-align: left; }
     .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
     .form-control {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.92rem;
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 0.92rem; background: var(--white);
     }
 
     .login-wrapper {
-      min-height: calc(100vh - 160px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, rgba(6, 46, 33, 0.92), rgba(14, 77, 56, 0.82));
-      border-radius: 20px;
-      padding: 20px;
+      min-height: calc(100vh - 160px); display: flex; align-items: center; justify-content: center;
+      background:
+        linear-gradient(135deg, rgba(3, 33, 20, 0.78), rgba(6, 61, 38, 0.65)),
+        url('https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      border-radius: 20px; padding: 20px;
     }
     .login-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 32px;
-      width: 100%;
-      max-width: 420px;
-      box-shadow: 0 12px 32px rgba(3, 33, 20, 0.25);
-      text-align: center;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(240, 190, 56, 0.55);
+      border-radius: var(--radius); padding: 30px; width: 100%; max-width: 420px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); text-align: center; color: #ffffff;
     }
-    .login-card h2 { color: var(--emerald-dark); font-size: 1.7rem; margin-bottom: 8px; }
-    .login-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+    .login-card h2 { color: var(--gold); font-size: 1.8rem; margin-bottom: 6px; }
+    .login-card p { color: #e6efe9; font-size: 0.9rem; margin-bottom: 20px; }
+    .login-card label { color: #f4f6f3; }
+    .login-card .form-control { background: rgba(255,255,255,0.92); color: var(--text-main); }
     .login-btn {
-      background: var(--emerald);
-      color: var(--white);
-      border: none;
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      margin-top: 8px;
+      background: var(--gold); color: var(--emerald-dark); border: none; width: 100%;
+      padding: 12px; border-radius: 12px; font-weight: 800; font-size: 1rem; cursor: pointer; margin-top: 8px;
     }
-    .login-btn:hover { background: var(--gold); color: var(--emerald-dark); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(3, 33, 20, 0.72);
+      display: none; align-items: center; justify-content: center; z-index: 2500; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--white); border-radius: 20px; max-width: 480px; width: 100%;
+      overflow: hidden; border: 2px solid var(--gold); box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .modal-box img { width: 100%; height: 220px; object-fit: cover; }
+    .modal-content { padding: 18px; }
 
     .toast {
-      position: fixed;
-      bottom: 86px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--emerald-dark);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 10px 18px;
-      border-radius: 99px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      z-index: 3000;
-      display: none;
+      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
+      background: var(--emerald-dark); color: var(--gold); border: 1px solid var(--gold);
+      padding: 10px 18px; border-radius: 99px; font-size: 0.88rem; font-weight: 600;
+      z-index: 3000; display: none; white-space: nowrap;
     }
 
     footer {
-      background: var(--emerald-dark);
-      color: #d7e3dc;
-      padding: 24px 16px;
-      margin-top: 32px;
-      border-top: 3px solid var(--gold);
-      text-align: center;
+      background: var(--emerald-dark); color: #d7e3dc; padding: 24px 16px;
+      margin-top: 32px; border-top: 3px solid var(--gold); text-align: center;
     }
     footer strong { color: var(--gold); }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--emerald-dark);
-      border-top: 2px solid var(--gold);
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 4px;
-      z-index: 1000;
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--emerald-dark);
+      border-top: 2px solid var(--gold); display: flex; justify-content: space-around;
+      padding: 10px 4px; z-index: 1000;
     }
-    .bottom-nav button {
-      background: none;
-      border: none;
-      color: #cbd8d0;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .bottom-nav button { background: none; border: none; color: #cbd8d0; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
     .bottom-nav button.active { color: var(--gold); }
 
     @media (min-width: 768px) {
@@ -366,6 +239,7 @@
       .search-filter-bar { flex-direction: row; }
       .search-input { max-width: 360px; }
       .product-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
       .card-img-wrap { height: 190px; }
     }
   </style>
@@ -394,6 +268,8 @@
       </nav>
 
       <div class="header-actions">
+        <button class="icon-btn" data-view="admin">Admin</button>
+        <button class="icon-btn" data-view="seller">Seller</button>
         <button class="icon-btn" data-view="profile">Profile</button>
         <button class="icon-btn" data-view="cart">
           Cart <span class="badge" id="header-cart-count">0</span>
@@ -407,15 +283,16 @@
       <div class="login-wrapper">
         <div class="login-card">
           <h2>Welcome Back</h2>
-          <p>Sign in to your KASHDEAL account</p>
+          <p>Sign in to KASHDEAL™ — The Treasures of Kashmir</p>
           <form id="loginForm">
             <div class="form-group">
               <label for="email">Email Address</label>
               <input type="email" id="email" required placeholder="you@example.com" class="form-control">
             </div>
-            <div class="form-group">
+            <div class="form-group" style="position:relative;">
               <label for="password">Password</label>
-              <input type="password" id="password" required placeholder="Enter password" class="form-control">
+              <input type="password" id="password" required placeholder="Enter password" class="form-control" style="padding-right:64px;">
+              <button type="button" id="togglePwdBtn" style="position:absolute; right:10px; top:34px; background:none; border:none; font-weight:700; color:var(--emerald); cursor:pointer;">Show</button>
             </div>
             <button type="submit" class="login-btn">SIGN IN</button>
           </form>
@@ -427,7 +304,7 @@
       <div class="hero">
         <span class="hero-tag">Baramulla • Jammu & Kashmir</span>
         <h1>Authentic Kashmiri Treasures <span>Directly to Your Doorstep</span></h1>
-        <p>Experience the finest Pashminas, Saffron, Carpets, and Walnut Handicrafts crafted by local artisans.</p>
+        <p>Experience the finest Pashminas, Saffron, Carpets, Paper Mache, Kehwa, and Walnut Handicrafts crafted by local artisans.</p>
         <button class="btn-gold" id="exploreBtn">Explore Collection</button>
       </div>
 
@@ -448,7 +325,7 @@
     </section>
 
     <section id="view-cart" class="view-section">
-      <h2 class="section-title">Your Shopping Cart</h2>
+      <h2 class="section-title">Your Shopping Cart & Checkout</h2>
       <div class="panel" id="cartContainer"></div>
     </section>
 
@@ -486,7 +363,7 @@
         <div class="founder-role">Founder & CEO — KASHDEAL™</div>
       </div>
       <div class="panel">
-        <p>KASHDEAL™ brings the authentic treasures of Kashmir to homes across India.</p>
+        <p>KASHDEAL™ brings the authentic treasures of Kashmir directly from Baramulla and valley artisans to homes across India.</p>
       </div>
     </section>
 
@@ -497,260 +374,55 @@
         <p><strong>Email:</strong> support@kashdeal.in</p>
       </div>
     </section>
-  </main>
 
-  <nav class="bottom-nav">
-    <button class="active" data-view="home">Home</button>
-    <button data-view="categories">Categories</button>
-    <button data-view="cart">Cart</button>
-    <button data-view="orders">Orders</button>
-    <button data-view="profile">Profile</button>
-  </nav>
+    <section id="view-seller" class="view-section">
+      <h2 class="section-title">Seller Portal — KASHDEAL™</h2>
 
-  <div class="toast" id="toast"></div>
-
-  <footer>
-    <p>Powered by <strong>KASHDEAL™</strong> — The Treasures of Kashmir</p>
-  </footer>
-
-  <script>
-    const CATEGORIES = [
-      'All', 'Pashmina Shawls', 'Walnut Wood Handicrafts', 'Paper Mache Products',
-      'Pampore Saffron', 'Kashmiri Carpets', 'Kashmiri Kehwa'
-    ];
-
-    const PRODUCTS = [
-      { id: 1, name: 'Royal Kani Pashmina Shawl', category: 'Pashmina Shawls', price: 8500, img: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=600&q=80' },
-      { id: 2, name: 'Hand-Carved Walnut Jewelry Box', category: 'Walnut Wood Handicrafts', price: 1800, img: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80' },
-      { id: 3, name: 'Classic Kashmiri Silk Carpet', category: 'Kashmiri Carpets', price: 12000, img: 'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=600&q=80' },
-      { id: 4, name: 'Pampore Mongra Saffron (1 Gram)', category: 'Pampore Saffron', price: 450, img: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80' }
-    ];
-
-    function readStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (_) {
-        return fallback;
-      }
-    }
-
-    function writeStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (_) {}
-    }
-
-    let cart = readStorage('kashdeal_cart', []);
-    let orders = readStorage('kashdeal_orders', []);
-    let selectedCategory = 'All';
-    let toastTimer = null;
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2200);
-    }
-
-    function switchView(viewName) {
-      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
-      const target = document.getElementById('view-' + viewName);
-      if (target) target.classList.add('active');
-
-      document.querySelectorAll('[data-view]').forEach(btn => {
-        if (btn.tagName === 'BUTTON') {
-          btn.classList.toggle('active', btn.dataset.view === viewName);
-        }
-      });
-
-      if (viewName === 'categories') renderCategoryCards();
-      if (viewName === 'cart') renderCart();
-      if (viewName === 'orders') renderOrders();
-      if (viewName === 'profile') loadProfile();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderCategoryPills() {
-      const container = document.getElementById('categoryPills');
-      container.innerHTML = CATEGORIES.map(cat =>
-        `<button type="button" class="pill ${cat === selectedCategory ? 'active' : ''}" data-cat="${cat}">${cat}</button>`
-      ).join('');
-    }
-
-    function renderProductsGrid(containerId, list) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      if (!list.length) {
-        el.innerHTML = '<div class="panel"><p>No matching products found.</p></div>';
-        return;
-      }
-      el.innerHTML = list.map(p => `
-        <div class="card
-        <div class="card">
-          <div class="card-img-wrap">
-            <img src="${p.img}" alt="${p.name}">
-            <span class="cat-tag">${p.category}</span>
+      <div id="sellerLockBox" class="panel" style="max-width:420px;">
+        <h3 style="margin-bottom:8px; color:var(--emerald-dark);">Seller Login</h3>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">Enter Seller PIN to manage products & orders.</p>
+        <form id="sellerPinForm">
+          <div class="form-group">
+            <input type="password" id="sellerPinInput" class="form-control" placeholder="Enter Seller PIN" required />
           </div>
-          <div class="card-body">
-            <h4 class="card-title">${p.name}</h4>
-            <div class="card-stock">In Stock — Ready to ship</div>
-            <div class="card-price-row">
-              <span class="price">₹${p.price.toLocaleString()}</span>
-              <button type="button" class="add-btn" data-add="${p.id}">+ Add</button>
-            </div>
-          </div>
+          <button type="submit" class="btn-emerald" style="width:100%;">Unlock Seller Dashboard</button>
+        </form>
+      </div>
+
+      <div id="sellerDashboard" style="display:none;">
+        <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+          <button type="button" class="icon-btn" id="sellerLogoutBtn">Lock / Logout Seller</button>
         </div>
-      `).join('');
-    }
+        <div class="stats-grid" id="sellerStats"></div>
 
-    function filterProducts() {
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const filtered = PRODUCTS.filter(p => {
-        const catOk = selectedCategory === 'All' || p.category === selectedCategory;
-        const qOk = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
-        return catOk && qOk;
-      });
-      renderProductsGrid('productGrid', filtered);
-    }
-
-    function renderCategoryCards() {
-      const el = document.getElementById('categoryCardsGrid');
-      const cats = CATEGORIES.filter(c => c !== 'All');
-      el.innerHTML = cats.map(cat => {
-        const sample = PRODUCTS.find(p => p.category === cat) || PRODUCTS[0];
-        return `
-          <div class="card">
-            <div class="card-img-wrap">
-              <img src="${sample.img}" alt="${cat}">
-            </div>
-            <div class="card-body">
-              <h4 class="card-title">${cat}</h4>
-              <button type="button" class="add-btn" style="margin-top:auto;" data-open-cat="${cat}">Browse Items</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function updateCartBadge() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('header-cart-count').textContent = count;
-    }
-
-    function addToCart(id) {
-      const p = PRODUCTS.find(item => item.id === id);
-      if (!p) return;
-      const existing = cart.find(item => item.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
-      writeStorage('kashdeal_cart', cart);
-      updateCartBadge();
-      showToast(p.name + ' added to cart');
-    }
-
-    function renderCart() {
-      const el = document.getElementById('cartContainer');
-      if (!cart.length) {
-        el.innerHTML = '<p>Your cart is empty. Explore our Kashmiri treasures.</p>';
-        return;
-      }
-      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      el.innerHTML =
-        cart.map(item => `
-          <div style="display:flex;justify-content:space-between;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #dfe6e1;">
-            <div><strong>${item.name}</strong> x ${item.qty}</div>
-            <div>₹${(item.price * item.qty).toLocaleString()}</div>
-          </div>
-        `).join('') +
-        `<div style="margin-top:12px;font-size:1.1rem;font-weight:700;">Total: ₹${total.toLocaleString()}</div>
-         <button type="button" class="btn-gold" id="placeOrderBtn" style="margin-top:14px;width:100%;">Place Order (COD)</button>`;
-    }
-
-    function renderOrders() {
-      const el = document.getElementById('ordersList');
-      if (!orders.length) {
-        el.innerHTML = '<div class="panel"><p>No past orders found.</p></div>';
-        return;
-      }
-      el.innerHTML = orders.map(o => `
         <div class="panel">
-          <strong>Order #${o.id}</strong> — ₹${o.total.toLocaleString()} (${o.itemsCount} items)
-        </div>
-      `).join('');
-    }
-
-    function saveProfile(e) {
-      e.preventDefault();
-      writeStorage('kashdeal_profile', {
-        name: document.getElementById('profName').value,
-        phone: document.getElementById('profPhone').value,
-        address: document.getElementById('profAddress').value
-      });
-      showToast('Profile saved');
-    }
-
-    function loadProfile() {
-      const prof = readStorage('kashdeal_profile', {});
-      document.getElementById('profName').value = prof.name || '';
-      document.getElementById('profPhone').value = prof.phone || '';
-      document.getElementById('profAddress').value = prof.address || '';
-    }
-
-    document.addEventListener('click', (e) => {
-      const viewEl = e.target.closest('[data-view]');
-      if (viewEl) {
-        switchView(viewEl.dataset.view);
-        return;
-      }
-      const catEl = e.target.closest('[data-cat]');
-      if (catEl) {
-        selectedCategory = catEl.dataset.cat;
-        renderCategoryPills();
-        filterProducts();
-        return;
-      }
-      const openCatEl = e.target.closest('[data-open-cat]');
-      if (openCatEl) {
-        selectedCategory = openCatEl.dataset.openCat;
-        renderCategoryPills();
-        filterProducts();
-        switchView('home');
-        return;
-      }
-      const addEl = e.target.closest('[data-add]');
-      if (addEl) {
-        addToCart(Number(addEl.dataset.add));
-        return;
-      }
-      if (e.target.id === 'placeOrderBtn') {
-        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-        const count = cart.reduce((sum, item) => sum + item.qty, 0);
-        orders.unshift({ id: Date.now().toString().slice(-6), total, itemsCount: count });
-        writeStorage('kashdeal_orders', orders);
-        cart = [];
-        writeStorage('kashdeal_cart', cart);
-        updateCartBadge();
-        renderCart();
-        showToast('Order placed (COD)');
-      }
-    });
-
-    document.getElementById('exploreBtn').addEventListener('click', () => {
-      document.getElementById('shop-section').scrollIntoView({ behavior: 'smooth' });
-    });
-    document.getElementById('searchInput').addEventListener('input', filterProducts);
-    document.getElementById('profileForm').addEventListener('submit', saveProfile);
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      showToast('Signed in');
-      switchView('home');
-    });
-
-    renderCategoryPills();
-    filterProducts();
-    updateCartBadge();
-  </script>
-</body>
-</html>
+          <h3 style="margin-bottom: 12px; color: var(--emerald-dark);">Add New Product</h3>
+          <form id="sellerProductForm">
+            <div class="form-group">
+              <label for="spName">Product Name</label>
+              <input type="text" id="spName" class="form-control" required placeholder="e.g. Kashmiri Kahwa Pack (200g)">
+            </div>
+            <div class="form-group">
+              <label for="spCategory">Category</label>
+              <select id="spCategory" class="form-control">
+                <option>Pashmina Shawls</option>
+                <option>Walnut Wood Handicrafts</option>
+                <option>Paper Mache Products</option>
+                <option>Pampore Saffron</option>
+                <option>Kashmiri Carpets</option>
+                <option>Kashmiri Kehwa</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="spPrice">Price (₹)</label>
+              <input type="number" id="spPrice" class="form-control" required min="1" placeholder="1200">
+            </div>
+            <div class="form-group">
+              <label for="spDesc">Short Description</label>
+              <input type="text" id="spDesc" class="form-control" placeholder="GI-tagged, handmade by Kashmir artisans...">
+            </div>
+            <div class="form-group">
+              <label for="spImg">Image URL (optional)</label>
+              <input type="url" id="spImg" class="form-control" placeholder="https://...">
+            </div>
+            
