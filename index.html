@@ -592,3 +592,297 @@
         <p><strong>Location:</strong> Baramulla, Jammu & Kashmir, India</p>
         <p><strong>Email:</strong> support@kashdeal.in</p>
         <p style="margin-top:12px; color:var(--text-muted); font-size:0.9rem;">Have a question about an order or want to partner
+            <script>
+    const CATEGORIES = [
+      'All',
+      'Pashmina Shawls',
+      'Walnut Wood Handicrafts',
+      'Paper Mache Products',
+      'Pampore Saffron',
+      'Kashmiri Carpets',
+      'Kashmiri Kehwa'
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'Royal Kani Pashmina Shawl',
+        category: 'Pashmina Shawls',
+        price: 8500,
+        stock: 6,
+        img: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=600&q=80',
+        desc: 'Handwoven authentic Kashmiri Pashmina shawl featuring traditional Kani patterns.'
+      },
+      {
+        id: 2,
+        name: 'Carved Walnut Wood Jewellery Box',
+        category: 'Walnut Wood Handicrafts',
+        price: 1850,
+        stock: 12,
+        img: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80',
+        desc: 'Intricately hand-carved Kashmiri walnut wood box crafted by master artisans.'
+      },
+      {
+        id: 3,
+        name: 'Pure Pampore Mongra Saffron (2g)',
+        category: 'Pampore Saffron',
+        price: 950,
+        stock: 25,
+        img: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80',
+        desc: 'Grade-A pure saffron strands harvested directly from the fields of Pampore, Kashmir.'
+      },
+      {
+        id: 4,
+        name: 'Hand-Painted Paper Mache Vase',
+        category: 'Paper Mache Products',
+        price: 1299,
+        stock: 9,
+        img: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80',
+        desc: 'Traditional floral motif Kashmiri Paper Mache decorative vase with gold leaf detailing.'
+      },
+      {
+        id: 5,
+        name: 'Silk-on-Silk Kashmiri Carpet',
+        category: 'Kashmiri Carpets',
+        price: 24999,
+        stock: 3,
+        img: 'https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=600&q=80',
+        desc: 'Heirloom quality hand-knotted Kashmiri carpet bringing timeless luxury to your space.'
+      },
+      {
+        id: 6,
+        name: 'Premium Kashmiri Kehwa Mix (100g)',
+        category: 'Kashmiri Kehwa',
+        price: 499,
+        stock: 40,
+        img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80',
+        desc: 'Aromatic green tea blended with saffron, cardamom, cinnamon, and crushed almonds.'
+      }
+    ];
+
+    let activeCategory = 'All';
+    let cart = JSON.parse(localStorage.getItem('kashdeal_cart') || '[]');
+    let orders = JSON.parse(localStorage.getItem('kashdeal_orders') || '[]');
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link, .bnav').forEach(el => {
+        el.classList.toggle('active', el.dataset.view === viewName);
+      });
+
+      if (viewName === 'cart') renderCart();
+      if (viewName === 'orders') renderOrders();
+      if (viewName === 'profile') loadProfile();
+      if (viewName === 'checkout') {
+        const totalEl = document.getElementById('chkTotal');
+        if (totalEl) totalEl.textContent = '₹' + getCartTotal().toLocaleString('en-IN');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      if (container) {
+        container.innerHTML = CATEGORIES.map(cat =>
+          `<button class="pill ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>`
+        ).join('');
+      }
+
+      const catGrid = document.getElementById('categoryCardsGrid');
+      if (catGrid) {
+        catGrid.innerHTML = CATEGORIES.filter(c => c !== 'All').map(cat =>
+          `<div class="panel" style="cursor:pointer; text-align:center;" onclick="setCategory('${cat}'); switchView('home');">
+            <h3 style="color:var(--emerald-dark); font-size:1.1rem;">${cat}</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Explore items →</p>
+          </div>`
+        ).join('');
+      }
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const input = document.getElementById('searchInput');
+      const grid = document.getElementById('productGrid');
+      if (!grid) return;
+
+      const query = (input ? input.value : '').toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'All' || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      const countEl = document.getElementById('productCount');
+      if (countEl) countEl.textContent = `${filtered.length} products`;
+
+      grid.innerHTML = filtered.map(p =>
+        `<div class="card">
+          <div class="card-img-wrap" onclick="openProductModal(${p.id})">
+            <span class="cat-tag">${p.category.split(' ')[0]}</span>
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-title" onclick="openProductModal(${p.id})">${p.name}</div>
+            <div class="card-stock ${p.stock === 0 ? 'out' : ''}">${p.stock > 0 ? `In Stock (${p.stock})` : 'Out of Stock'}</div>
+            <div class="card-price-row">
+              <span class="price">₹${p.price.toLocaleString('en-IN')}</span>
+              <button class="add-btn" onclick="addToCart(${p.id})">Add +</button>
+            </div>
+          </div>
+        </div>`
+      ).join('');
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modalContent').innerHTML =
+        `<img src="${p.img}" style="width:100%; height:220px; object-fit:cover; border-radius:14px; margin-bottom:12px;" />
+        <span style="font-size:0.78rem; color:var(--emerald); font-weight:700;">${p.category}</span>
+        <h2 style="margin:4px 0;">${p.name}</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:12px;">${p.desc}</p>
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span class="price" style="font-size:1.35rem;">₹${p.price.toLocaleString('en-IN')}</span>
+          <button class="btn-gold" onclick="addToCart(${p.id}); closeModal();">Add to Cart</button>
+        </div>`;
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('productModal').classList.remove('open');
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id, qty: 1 });
+      saveCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem('kashdeal_cart', JSON.stringify(cart));
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const badge = document.getElementById('header-cart-count');
+      if (badge) badge.textContent = count;
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, item) => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartContainer');
+      if (!container) return;
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted);">Your cart is empty. Start exploring authentic Kashmiri treasures!</p>`;
+        return;
+      }
+      container.innerHTML = cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        if (!p) return '';
+        return `<div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border);">
+          <div>
+            <strong>${p.name}</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);">₹${p.price.toLocaleString('en-IN')} × ${item.qty}</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="pill" onclick="updateQty(${p.id}, -1)">-</button>
+            <button class="pill" onclick="updateQty(${p.id}, 1)">+</button>
+          </div>
+        </div>`;
+      }).join('') +
+        `<div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+          <h3>Total: ₹${getCartTotal().toLocaleString('en-IN')}</h3>
+          <button class="btn-gold" onclick="switchView('checkout')">Proceed to Checkout</button>
+        </div>`;
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(x => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function toggleUpiNotice() {
+      const val = document.getElementById('chkPayment').value;
+      document.getElementById('upiNotice').style.display = val === 'UPI' ? 'block' : 'none';
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+      const paymentMethod = document.getElementById('chkPayment').value;
+      const order = {
+        id: 'KD-' + Math.floor(100000 + Math.random() * 900000),
+        name: document.getElementById('chkName').value,
+        phone: document.getElementById('chkPhone').value,
+        address: document.getElementById('chkAddress').value,
+        payment: paymentMethod,
+        status: paymentMethod === 'UPI' ? 'Payment Verification Pending' : 'Order Confirmed',
+        total: getCartTotal(),
+        date: new Date().toLocaleDateString('en-IN')
+      };
+      orders.unshift(order);
+      localStorage.setItem('kashdeal_orders', JSON.stringify(orders));
+      cart = [];
+      saveCart();
+      alert(`Order ${order.id} placed successfully!`);
+      switchView('orders');
+    }
+
+    function renderOrders() {
+      const el = document.getElementById('ordersList');
+      if (!el) return;
+      if (orders.length === 0) {
+        el.innerHTML = `<div class="panel" style="text-align:center; color:var(--text-muted);">No orders placed yet.</div>`;
+        return;
+      }
+      el.innerHTML = orders.map(o =>
+        `<div class="panel">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <strong>Order #${o.id}</strong>
+            <span style="color:var(--emerald); font-weight:700; font-size:0.85rem;">${o.status}</span>
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Date: ${o.date} | Payment: ${o.payment} | Total: <strong>₹${o.total.toLocaleString('en-IN')}</strong></p>
+          <p style="font-size:0.85rem; margin-top:4px;">Delivery: ${o.address}</p>
+        </div>`
+      ).join('');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      const prof = {
+        name: document.getElementById('profName').value,
+        phone: document.getElementById('profPhone').value,
+        address: document.getElementById('profAddress').value
+      };
+      localStorage.setItem('kashdeal_profile', JSON.stringify(prof));
+      alert('Profile saved (demo localStorage).');
+    }
+
+    function loadProfile() {
+      const prof = JSON.parse(localStorage.getItem('kashdeal_profile') || '{}');
+      document.getElementById('profName').value = prof.name || '';
+      document.getElementById('profPhone').value = prof.phone || '';
+      document.getElementById('profAddress').value = prof.address || '';
+    }
+
+    renderCategoryPills();
+    renderProducts();
+    saveCart();
+        </script>
+          
