@@ -425,4 +425,390 @@
               <label for="spImg">Image URL (optional)</label>
               <input type="url" id="spImg" class="form-control" placeholder="https://...">
             </div>
+                        <button type="submit" class="btn-gold" style="width:100%;">Add Product to Store</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom: 12px; color: var(--emerald-dark);">Manage Products & Stock</h3>
+          <div id="sellerProductsList"></div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom: 12px; color: var(--emerald-dark);">Customer Orders</h3>
+          <div id="sellerOrdersList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-admin" class="view-section">
+      <h2 class="section-title">Admin Control Center — KASHDEAL™</h2>
+
+      <div id="adminLockBox" class="panel" style="max-width:420px;">
+        <h3 style="margin-bottom:8px; color:var(--emerald-dark);">Admin Login</h3>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">Enter Admin PIN to access platform controls (Demo PIN: <strong>9999</strong>).</p>
+        <form id="adminPinForm">
+          <div class="form-group">
+            <input type="password" id="adminPinInput" class="form-control" placeholder="Enter Admin PIN" required />
+          </div>
+          <button type="submit" class="btn-gold" style="width:100%;">Unlock Admin Panel</button>
+        </form>
+      </div>
+
+      <div id="adminDashboard" style="display:none;">
+        <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+          <button type="button" class="icon-btn" id="adminLogoutBtn">Lock Admin</button>
+        </div>
+
+        <div class="stats-grid" id="adminStats"></div>
+
+        <div class="panel">
+          <h3 style="margin-bottom:12px; color:var(--emerald-dark);">Seller Access & Store Maintenance</h3>
+          <form id="adminSettingsForm">
+            <div class="form-group">
+              <label for="adminSellerPinInput">Update Seller Portal PIN</label>
+              <input type="text" id="adminSellerPinInput" class="form-control" required minlength="4" placeholder="e.g. 1234" />
+            </div>
+            <button type="submit" class="btn-emerald">Save Seller PIN</button>
+          </form>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button type="button" class="icon-btn" id="resetCatalogBtn">Restore Default Catalog</button>
+            <button type="button" class="btn-danger" id="clearOrdersBtn">Clear All Orders</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom:12px; color:var(--emerald-dark);">All Orders Oversight</h3>
+          <div id="adminOrdersList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal-box">
+      <img id="modalImg" src="" alt="Product">
+      <div class="modal-content">
+        <span class="hero-tag" id="modalCat" style="color:var(--emerald); border-color:var(--emerald); background:rgba(6,61,38,0.08);"></span>
+        <h3 id="modalTitle" style="color:var(--emerald-dark); margin-bottom:6px;"></h3>
+        <p id="modalDesc" style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;"></p>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <strong id="modalPrice" style="font-size:1.25rem; color:var(--emerald);"></strong>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-emerald" id="modalAddBtn">+ Add to Cart</button>
+            <button type="button" class="icon-btn" id="modalCloseBtn">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="active" data-view="home">Home</button>
+    <button data-view="categories">Categories</button>
+    <button data-view="cart">Cart</button>
+    <button data-view="seller">Seller</button>
+    <button data-view="admin">Admin</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <p>Powered by <strong>KASHDEAL™</strong> — The Treasures of Kashmir</p>
+  </footer>
+
+  <script>
+    const CATEGORIES = [
+      'All', 'Pashmina Shawls', 'Walnut Wood Handicrafts', 'Paper Mache Products',
+      'Pampore Saffron', 'Kashmiri Carpets', 'Kashmiri Kehwa'
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: 'Royal Kani Pashmina Shawl', category: 'Pashmina Shawls', price: 8500, inStock: true, desc: 'Handwoven authentic Kashmiri Kani Pashmina shawl crafted with traditional motifs.', img: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=600&q=80' },
+      { id: 2, name: 'Hand-Carved Walnut Jewelry Box', category: 'Walnut Wood Handicrafts', price: 1800, inStock: true, desc: 'Intricately carved genuine Kashmiri walnut wood box with velvet inner lining.', img: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80' },
+      { id: 3, name: 'Classic Kashmiri Silk Carpet', category: 'Kashmiri Carpets', price: 12000, inStock: true, desc: 'Hand-knotted silk carpet made by master weavers of Kashmir.', img: 'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=600&q=80' },
+      { id: 4, name: 'Pampore Mongra Saffron (1 Gram)', category: 'Pampore Saffron', price: 450, inStock: true, desc: 'Pure Grade-A Mongra Kesar harvested directly from Pampore fields.', img: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80' },
+      { id: 5, name: 'Hand-Painted Paper Mache Vase', category: 'Paper Mache Products', price: 950, inStock: true, desc: 'Traditional floral Naqqashi artwork crafted by valley artisans.', img: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80' },
+      { id: 6, name: 'Royal Kashmiri Kehwa Mix (100g)', category: 'Kashmiri Kehwa', price: 380, inStock: true, desc: 'Aromatic green tea blend with saffron strands, cardamom, and cinnamon.', img: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) { return fallback; }
+    }
+    function writeStorage(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
+    }
+
+    let cart = readStorage('kashdeal_cart', []);
+    let orders = readStorage('kashdeal_orders', []);
+    let sellerProducts = readStorage('kashdeal_products', DEFAULT_PRODUCTS);
+    let sellerPin = readStorage('kashdeal_seller_pin', '1234');
+    let selectedCategory = 'All';
+    let sellerUnlocked = false;
+    let adminUnlocked = false;
+    let activeModalProductId = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2300);
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        if (btn.tagName === 'BUTTON') btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+      if (viewName === 'categories') renderCategoryCards();
+      if (viewName === 'cart') renderCart();
+      if (viewName === 'orders') renderOrders();
+      if (viewName === 'profile') loadProfile();
+      if (viewName === 'seller') renderSellerState();
+      if (viewName === 'admin') renderAdminState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCategoryPills() {
+      document.getElementById('categoryPills').innerHTML = CATEGORIES.map(cat =>
+        `<button type="button" class="pill ${cat === selectedCategory ? 'active' : ''}" data-cat="${cat}">${cat}</button>`
+      ).join('');
+    }
+
+    function renderProductsGrid(containerId, list) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (!list.length) {
+        el.innerHTML = '<div class="panel"><p>No matching products found.</p></div>';
+        return;
+      }
+      el.innerHTML = list.map(p => {
+        const available = p.inStock !== false;
+        return `
+          <div class="card">
+            <div class="card-img-wrap" data-detail="${p.id}">
+              <img src="${p.img}" alt="${p.name}">
+              <span class="cat-tag">${p.category}</span>
+            </div>
+            <div class="card-body">
+              <h4 class="card-title" data-detail="${p.id}">${p.name}</h4>
+              <div class="card-stock ${available ? '' : 'out'}">${available ? 'In Stock — Ready to ship' : 'Out of Stock'}</div>
+              <div class="card-price-row">
+                <span class="price">₹${Number(p.price).toLocaleString()}</span>
+                <button type="button" class="add-btn" data-add="${p.id}" ${available ? '' : 'disabled'}>${available ? '+ Add' : 'Sold Out'}</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function filterProducts() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const filtered = sellerProducts.filter(p => {
+        const catOk = selectedCategory === 'All' || p.category === selectedCategory;
+        const qOk = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      renderProductsGrid('productGrid', filtered);
+    }
+
+    function renderCategoryCards() {
+      const el = document.getElementById('categoryCardsGrid');
+      const cats = CATEGORIES.filter(c => c !== 'All');
+      el.innerHTML = cats.map(cat => {
+        const sample = sellerProducts.find(p => p.category === cat) || DEFAULT_PRODUCTS[0];
+        return `
+          <div class="card">
+            <div class="card-img-wrap"><img src="${sample.img}" alt="${cat}"></div>
+            <div class="card-body">
+              <h4 class="card-title">${cat}</h4>
+              <button type="button" class="add-btn" style="margin-top:auto;" data-open-cat="${cat}">Browse Items</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function openProductModal(id) {
+      const p = sellerProducts.find(item => item.id === id);
+      if (!p) return;
+      activeModalProductId = id;
+      document.getElementById('modalImg').src = p.img;
+      document.getElementById('modalCat').textContent = p.category;
+      document.getElementById('modalTitle').textContent = p.name;
+      document.getElementById('modalDesc').textContent = p.desc || 'Authentic Kashmiri craft sourced from local artisans.';
+      document.getElementById('modalPrice').textContent = '₹' + Number(p.price).toLocaleString();
+      const addBtn = document.getElementById('modalAddBtn');
+      const available = p.inStock !== false;
+      addBtn.disabled = !available;
+      addBtn.textContent = available ? '+ Add to Cart' : 'Out of Stock';
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    function updateCartBadge() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('header-cart-count').textContent = count;
+    }
+
+    function addToCart(id) {
+      const p = sellerProducts.find(item => item.id === id);
+      if (!p || p.inStock === false) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+      writeStorage('kashdeal_cart', cart);
+      updateCartBadge();
+      showToast(p.name + ' added to cart');
+    }
+
+    function renderCart() {
+      const el = document.getElementById('cartContainer');
+      if (!cart.length) {
+        el.innerHTML = '<p>Your cart is empty. Explore our Kashmiri treasures.</p>';
+        return;
+      }
+      const prof = readStorage('kashdeal_profile', {});
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      el.innerHTML =
+        cart.map(item => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+            <div style="flex:1;">
+              <strong>${item.name}</strong><br>
+              <span style="font-size:0.82rem;color:var(--text-muted);">₹${item.price.toLocaleString()} each</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="qty-btn" data-qty-dec="${item.id}">-</button>
+              <strong>${item.qty}</strong>
+              <button type="button" class="qty-btn" data-qty-inc="${item.id}">+</button>
+              <button type="button" class="add-btn" style="background:var(--danger);" data-cart-rem="${item.id}">✕</button>
+            </div>
+          </div>
+        `).join('') +
+        `<div style="margin:12px 0;font-size:1.15rem;font-weight:800;color:var(--emerald);">Total: ₹${total.toLocaleString()}</div>
+         <div class="form-group"><label for="chkName">Full Name</label><input id="chkName" class="form-control" value="${prof.name || ''}" placeholder="Customer name"></div>
+         <div class="form-group"><label for="chkPhone">Phone Number</label><input id="chkPhone" class="form-control" value="${prof.phone || ''}" placeholder="+91"></div>
+         <div class="form-group"><label for="chkAddress">Delivery Address & PIN</label><input id="chkAddress" class="form-control" value="${prof.address || ''}" placeholder="House no, Area, Baramulla, J&K - 193101"></div>
+         <button type="button" class="btn-gold" id="placeOrderBtn" style="width:100%;">Place Order (Cash on Delivery)</button>
+         <button type="button" class="btn-whatsapp" id="waOrderBtn">Confirm Order on WhatsApp</button>`;
+    }
+
+    function createOrderRecord() {
+      const name = (document.getElementById('chkName')?.value || '').trim();
+      const phone = (document.getElementById('chkPhone')?.value || '').trim();
+      const address = (document.getElementById('chkAddress')?.value || '').trim();
+      if (!name || !phone || !address) {
+        showToast('Please enter Name, Phone & Address');
+        return null;
+      }
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const itemsCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const itemsSummary = cart.map(i => `${i.name} x${i.qty}`).join(', ');
+      const order = {
+        id: Date.now().toString().slice(-6),
+        total, itemsCount, itemsSummary, name, phone, address, status: 'Pending'
+      };
+      orders.unshift(order);
+      writeStorage('kashdeal_orders', orders);
+      cart = [];
+      writeStorage('kashdeal_cart', cart);
+      updateCartBadge();
+      renderCart();
+      return order;
+    }
+
+    function renderOrders() {
+      const el = document.getElementById('ordersList');
+      if (!orders.length) {
+        el.innerHTML = '<div class="panel"><p>No past orders found.</p></div>';
+        return;
+      }
+      el.innerHTML = orders.map(o => `
+        <div class="panel">
+          <strong>Order #${o.id}</strong> — ₹${o.total.toLocaleString()} (${o.itemsCount} items)
+          <div style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;">${o.address || ''}</div>
+          <div style="font-size:0.85rem;color:var(--success);font-weight:700;margin-top:4px;">Status: ${o.status || 'Pending'}</div>
+        </div>
+      `).join('');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      writeStorage('kashdeal_profile', {
+        name: document.getElementById('profName').value,
+        phone: document.getElementById('profPhone').value,
+        address: document.getElementById('profAddress').value
+      });
+      showToast('Profile saved');
+    }
+
+    function loadProfile() {
+      const prof = readStorage('kashdeal_profile', {});
+      document.getElementById('profName').value = prof.name || '';
+      document.getElementById('profPhone').value = prof.phone || '';
+      document.getElementById('profAddress').value = prof.address || '';
+    }
+
+    function renderSellerState() {
+      document.getElementById('sellerLockBox').style.display = sellerUnlocked ? 'none' : 'block';
+      document.getElementById('sellerDashboard').style.display = sellerUnlocked ? 'block' : 'none';
+      if (sellerUnlocked) renderSellerDashboard();
+    }
+
+    function renderSellerDashboard() {
+      const revenue = orders.reduce((s, o) => s + o.total, 0);
+      document.getElementById('sellerStats').innerHTML = `
+        <div class="panel" style="margin:0; text-align:center; padding:14px;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">Total Sales</div>
+          <div style="font-size:1.2rem; font-weight:800; color:var(--emerald);">₹${revenue.toLocaleString()}</div>
+        </div>
+        <div class="panel" style="margin:0; text-align:center; padding:14px;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">Orders</div>
+          <div style="font-size:1.2rem; font-weight:800; color:var(--emerald);">${orders.length}</div>
+        </div>
+        <div class="panel" style="margin:0; text-align:center; padding:14px;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">Products</div>
+          <div style="font-size:1.2rem; font-weight:800; color:var(--emerald);">${sellerProducts.length}</div>
+        </div>
+      `;
+
+      document.getElementById('sellerProductsList').innerHTML = sellerProducts.map(p => {
+        const available = p.inStock !== false;
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+            <div>
+              <strong>${p.name}</strong><br>
+              <span style="font-size:0.8rem; color:var(--text-muted);">${p.category} — ₹${Number(p.price).toLocaleString()}</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="add-btn" style="background:${available ? 'var(--success)' : '#7f8c8d'};" data-toggle-stock="${p.id}">${available ? 'In Stock' : 'Out of Stock'}</button>
+              <button type="button" class="add-btn" style="background:var(--danger);" data-del-prod="${p.id}">Delete</button>
+            </div>
+          </div>`;
+      }).join('') || '<p>No products yet.</p>';
+
+      document.getElementById('sellerOrdersList').innerHTML = orders.map((o, i) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+          <div>
+            <strong>Order #${o.id}</strong> — ₹${o.total.toLocaleString()} (${o.itemsCount} items)<br>
+            <span style="font-size:0.8rem; color:var(--text-muted);">${o.name || 'Customer'} • ${o.phone || ''}</span><br>
+            <span style="font-size:0.8rem; color:var(--success); font-weight:600;">Status: ${o.status || 'Pending'}</span>
+          </div>
+          <select class="form-control" style="width:auto; padding:6px 8px;" data-order-status="${i}">
+            <option value="Pending" ${(o.status || 'Pending') === 'Pending' ? 'selected' : ''}>Pending</option>
+            <option value="Packed" ${o.status === 'Packed' ? 'selected' : ''}>Packed</option>
+            <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
+            <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+          </select>
+        </div>
+      `).join('') || '<p>No customer orders yet.</p>';
+    }
+
+    function renderAdminState() {
+      document.getElementById('a
             
