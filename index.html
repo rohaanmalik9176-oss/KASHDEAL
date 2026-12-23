@@ -12,13 +12,11 @@
       --emerald-dark: #032114;
       --emerald: #063d26;
       --gold: #f0be38;
-      --gold-dark: #c9971a;
       --bg: #f4f6f3;
       --white: #ffffff;
       --text-main: #11221b;
       --text-muted: #5a6b63;
       --border: #dfe6e1;
-      --danger: #c0392b;
       --success: #1b7a43;
       --shadow: 0 8px 24px rgba(3, 33, 20, 0.08);
       --radius: 16px;
@@ -35,7 +33,6 @@
     }
     h1, h2, h3, .brand-font { font-family: 'Playfair Display', serif; }
 
-    /* Top Sticky Header */
     header {
       position: sticky;
       top: 0;
@@ -58,7 +55,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
       color: var(--white);
       cursor: pointer;
     }
@@ -77,21 +73,21 @@
     }
     .desktop-nav {
       display: none;
-      gap: 20px;
+      gap: 18px;
       align-items: center;
     }
-    .desktop-nav a, .desktop-nav button {
+    .desktop-nav button {
       color: #e6efe9;
-      text-decoration: none;
       background: none;
       border: none;
       font-family: inherit;
       font-size: 0.9rem;
       font-weight: 500;
       cursor: pointer;
-      transition: color 0.2s;
+      padding: 4px 2px;
     }
-    .desktop-nav a:hover, .desktop-nav button:hover, .desktop-nav a.active { color: var(--gold); }
+    .desktop-nav button:hover,
+    .desktop-nav button.active { color: var(--gold); }
     .header-actions {
       display: flex;
       align-items: center;
@@ -109,7 +105,6 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: 0.2s;
     }
     .icon-btn:hover { background: var(--gold); color: var(--emerald-dark); }
     .badge {
@@ -121,16 +116,14 @@
       border-radius: 99px;
     }
 
-    /* Views */
     .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
-    .view-section { display: none; animation: fadeIn 0.3s ease; }
+    .view-section { display: none; animation: fadeIn 0.25s ease; }
     .view-section.active { display: block; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
       color: var(--white);
@@ -151,7 +144,7 @@
       font-weight: 600;
       margin-bottom: 12px;
     }
-    .hero h1 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 10px; color: var(--white); }
+    .hero h1 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 10px; }
     .hero h1 span { color: var(--gold); }
     .hero p { color: #dce6e0; font-size: 0.95rem; max-width: 600px; margin-bottom: 18px; }
     .btn-gold {
@@ -174,57 +167,120 @@
       cursor: pointer;
     }
 
-    /* Search & Filter Bar */
     .search-filter-bar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
-    .search-input { width: 100%; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 12px; outline: none; background: var(--white); }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      background: var(--white);
+    }
     .category-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .pill {
-      white-space: nowrap; padding: 8px 14px; border-radius: 99px; background: var(--white);
-      border: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; cursor: pointer; color: var(--emerald-dark);
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 99px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--emerald-dark);
     }
-    .pill.active, .pill:hover { background: var(--emerald); color: var(--gold); border-color: var(--emerald); }
+    .pill.active, .pill:hover {
+      background: var(--emerald);
+      color: var(--gold);
+      border-color: var(--emerald);
+    }
 
-    /* Product Grid */
     .section-title { font-size: 1.45rem; color: var(--emerald-dark); margin-bottom: 14px; }
     .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; }
-    .card-img-wrap { height: 150px; background: #e9eee9; display: flex; align-items: center; justify-content: center; position: relative; }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img-wrap { height: 150px; background: #e9eee9; position: relative; }
     .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .cat-tag { position: absolute; top: 8px; left: 8px; background: rgba(3, 33, 20, 0.85); color: var(--gold); font-size: 0.68rem; padding: 3px 8px; border-radius: 99px; }
+    .cat-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(3, 33, 20, 0.85);
+      color: var(--gold);
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
     .card-body { padding: 12px; display: flex; flex-direction: column; flex: 1; }
     .card-title { font-size: 0.95rem; font-weight: 700; color: var(--emerald-dark); margin-bottom: 4px; }
     .card-stock { font-size: 0.75rem; color: var(--success); font-weight: 600; margin-bottom: 8px; }
     .card-price-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
     .price { font-size: 1.05rem; font-weight: 800; color: var(--emerald); }
-    .add-btn { background: var(--emerald); color: var(--white); border: none; padding: 7px 10px; border-radius: 10px; font-size: 0.78rem; cursor: pointer; }
+    .add-btn {
+      background: var(--emerald);
+      color: var(--white);
+      border: none;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
 
-    /* Panels & Founder */
-    .panel { background: var(--white); border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); margin-bottom: 16px; }
+    .panel {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
     .founder-card {
       background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
-      color: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius);
-      padding: 22px; text-align: center; margin-bottom: 18px;
+      color: var(--white);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 18px;
     }
     .founder-avatar {
-      width: 78px; height: 78px; border-radius: 50%; background: var(--gold);
-      color: var(--emerald-dark); display: inline-flex; align-items: center; justify-content: center;
-      font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; font-family: 'Playfair Display', serif;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--emerald-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      font-family: 'Playfair Display', serif;
     }
     .founder-card h3 { color: var(--gold); font-size: 1.4rem; }
     .founder-role { font-size: 0.9rem; color: #e2ece6; font-weight: 600; }
 
-    /* Forms */
-    .form-group { margin-bottom: 12px; }
+    .form-group { margin-bottom: 12px; text-align: left; }
     .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
-    .form-control { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.92rem; }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
 
-    /* Login Modal */
     .login-wrapper {
-      min-height: calc(100vh - 70px);
+      min-height: calc(100vh - 160px);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, rgba(6, 46, 33, 0.88), rgba(14, 77, 56, 0.72), rgba(212, 175, 55, 0.28)), #062e21;
+      background: linear-gradient(135deg, rgba(6, 46, 33, 0.92), rgba(14, 77, 56, 0.82));
+      border-radius: 20px;
       padding: 20px;
     }
     .login-card {
@@ -234,7 +290,6 @@
       width: 100%;
       max-width: 420px;
       box-shadow: 0 12px 32px rgba(3, 33, 20, 0.25);
-      border: 1.5px solid var(--border);
       text-align: center;
     }
     .login-card h2 { color: var(--emerald-dark); font-size: 1.7rem; margin-bottom: 8px; }
@@ -253,20 +308,57 @@
     }
     .login-btn:hover { background: var(--gold); color: var(--emerald-dark); }
 
-    footer { background: var(--emerald-dark); color: #d7e3dc; padding: 28px 16px; margin-top: 32px; border-top: 3px solid var(--gold); text-align: center; }
+    .toast {
+      position: fixed;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--emerald-dark);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 3000;
+      display: none;
+    }
+
+    footer {
+      background: var(--emerald-dark);
+      color: #d7e3dc;
+      padding: 24px 16px;
+      margin-top: 32px;
+      border-top: 3px solid var(--gold);
+      text-align: center;
+    }
     footer strong { color: var(--gold); }
 
-    /* Mobile Bottom Nav */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: var(--emerald-dark);
-      border-top: 2px solid var(--gold); display: flex; justify-content: space-around;
-      padding: 8px 4px; z-index: 1000;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--emerald-dark);
+      border-top: 2px solid var(--gold);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 4px;
+      z-index: 1000;
     }
-    .bottom-nav button { background: none; border: none; color: #cbd8d0; font-size: 0.7rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .bottom-nav button {
+      background: none;
+      border: none;
+      color: #cbd8d0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
     .bottom-nav button.active { color: var(--gold); }
 
     @media (min-width: 768px) {
       body { padding-bottom: 0; }
+      .toast { bottom: 24px; }
       .desktop-nav { display: flex; }
       .bottom-nav { display: none; }
       .hero { padding: 48px 40px; }
@@ -280,10 +372,9 @@
 </head>
 <body>
 
-  <!-- Top Sticky Header -->
   <header>
     <div class="header-inner">
-      <div class="brand" onclick="switchView('home')">
+      <div class="brand" data-view="home">
         <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
           <path d="M32 4C32 4 27 16 20 18C22 22 18 25 18 25C18 25 10 21 6 24C9 30 14 34 14 34C14 34 6 38 8 43C15 43 22 40 22 40C22 40 19 49 24 51C27 46 30 43 30 43L30 58H34L34 43C34 43 37 46 40 51C45 49 42 40 42 40C42 40 49 43 56 43C58 38 50 34 50 34C50 34 55 30 58 24C54 21 46 25 46 25C46 25 42 22 44 18C37 16 32 4 32 4Z" fill="#f0be38"/>
         </svg>
@@ -294,56 +385,54 @@
       </div>
 
       <nav class="desktop-nav">
-        <a onclick="switchView('home')" class="nav-link">Home / Shop</a>
-        <a onclick="switchView('categories')" class="nav-link">Categories</a>
-        <a onclick="switchView('orders')" class="nav-link">My Orders</a>
-        <a onclick="switchView('about')" class="nav-link">About Us</a>
-        <a onclick="switchView('contact')" class="nav-link">Contact</a>
-        <button onclick="switchView('login')">Login</button>
+        <button data-view="home" class="active">Home / Shop</button>
+        <button data-view="categories">Categories</button>
+        <button data-view="orders">My Orders</button>
+        <button data-view="about">About Us</button>
+        <button data-view="contact">Contact</button>
+        <button data-view="login">Login</button>
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn" onclick="switchView('profile')">Profile</button>
-        <button class="icon-btn" onclick="switchView('cart')">
+        <button class="icon-btn" data-view="profile">Profile</button>
+        <button class="icon-btn" data-view="cart">
           Cart <span class="badge" id="header-cart-count">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Login View -->
-  <section id="view-login" class="view-section">
-    <div class="login-wrapper">
-      <div class="login-card">
-        <h2>Welcome Back</h2>
-        <p>Sign in to your KASHDEAL account</p>
-        <form onsubmit="handleLogin(event)">
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" required placeholder="you@example.com" class="form-control">
-          </div>
-          <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" required placeholder="Enter password" class="form-control">
-          </div>
-          <button type="submit" class="login-btn">SIGN IN</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Home / Shop View -->
   <main class="container">
+    <section id="view-login" class="view-section">
+      <div class="login-wrapper">
+        <div class="login-card">
+          <h2>Welcome Back</h2>
+          <p>Sign in to your KASHDEAL account</p>
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required placeholder="you@example.com" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" required placeholder="Enter password" class="form-control">
+            </div>
+            <button type="submit" class="login-btn">SIGN IN</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section id="view-home" class="view-section active">
       <div class="hero">
         <span class="hero-tag">Baramulla • Jammu & Kashmir</span>
         <h1>Authentic Kashmiri Treasures <span>Directly to Your Doorstep</span></h1>
         <p>Experience the finest Pashminas, Saffron, Carpets, and Walnut Handicrafts crafted by local artisans.</p>
-        <button class="btn-gold" onclick="document.getElementById('shop-section').scrollIntoView({behavior:'smooth'})">Explore Collection</button>
+        <button class="btn-gold" id="exploreBtn">Explore Collection</button>
       </div>
 
       <div class="search-filter-bar">
-        <input type="text" class="search-input" id="searchInput" oninput="filterProducts()" placeholder="Search shawls, saffron, handicrafts..." />
+        <input type="text" class="search-input" id="searchInput" placeholder="Search shawls, saffron, handicrafts..." />
         <div class="category-pills" id="categoryPills"></div>
       </div>
 
@@ -353,39 +442,35 @@
       </div>
     </section>
 
-    <!-- Categories View -->
     <section id="view-categories" class="view-section">
       <h2 class="section-title">Shop by Category</h2>
       <div class="product-grid" id="categoryCardsGrid"></div>
     </section>
 
-    <!-- Cart View -->
     <section id="view-cart" class="view-section">
       <h2 class="section-title">Your Shopping Cart</h2>
       <div class="panel" id="cartContainer"></div>
     </section>
 
-    <!-- My Orders View -->
     <section id="view-orders" class="view-section">
       <h2 class="section-title">My Orders</h2>
       <div id="ordersList"></div>
     </section>
 
-    <!-- Profile View -->
     <section id="view-profile" class="view-section">
       <h2 class="section-title">Customer Profile</h2>
       <div class="panel">
-        <form onsubmit="saveProfile(event)">
+        <form id="profileForm">
           <div class="form-group">
-            <label>Name</label>
+            <label for="profName">Name</label>
             <input type="text" class="form-control" id="profName" placeholder="Your name" />
           </div>
           <div class="form-group">
-            <label>Phone</label>
+            <label for="profPhone">Phone</label>
             <input type="tel" class="form-control" id="profPhone" placeholder="+91" />
           </div>
           <div class="form-group">
-            <label>Default Address</label>
+            <label for="profAddress">Default Address</label>
             <input type="text" class="form-control" id="profAddress" placeholder="Baramulla, Jammu & Kashmir" />
           </div>
           <button type="submit" class="btn-emerald">Save Profile</button>
@@ -393,7 +478,6 @@
       </div>
     </section>
 
-    <!-- About View -->
     <section id="view-about" class="view-section">
       <h2 class="section-title">About KASHDEAL™</h2>
       <div class="founder-card">
@@ -406,7 +490,6 @@
       </div>
     </section>
 
-    <!-- Contact View -->
     <section id="view-contact" class="view-section">
       <h2 class="section-title">Contact Us</h2>
       <div class="panel">
@@ -414,24 +497,17 @@
         <p><strong>Email:</strong> support@kashdeal.in</p>
       </div>
     </section>
-
-    <!-- Support View -->
-    <section id="view-support" class="view-section">
-      <h2 class="section-title">Customer Support</h2>
-      <div class="panel">
-        <p>For order inquiries or support, email us anytime at <strong>support@kashdeal.in</strong>.</p>
-      </div>
-    </section>
   </main>
 
-  <!-- Mobile Bottom Nav -->
   <nav class="bottom-nav">
-    <button class="active" onclick="switchView('home')">Home</button>
-    <button onclick="switchView('categories')">Categories</button>
-    <button onclick="switchView('cart')">Cart</button>
-    <button onclick="switchView('orders')">Orders</button>
-    <button onclick="switchView('profile')">Profile</button>
+    <button class="active" data-view="home">Home</button>
+    <button data-view="categories">Categories</button>
+    <button data-view="cart">Cart</button>
+    <button data-view="orders">Orders</button>
+    <button data-view="profile">Profile</button>
   </nav>
+
+  <div class="toast" id="toast"></div>
 
   <footer>
     <p>Powered by <strong>KASHDEAL™</strong> — The Treasures of Kashmir</p>
@@ -450,129 +526,65 @@
       { id: 4, name: 'Pampore Mongra Saffron (1 Gram)', category: 'Pampore Saffron', price: 450, img: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80' }
     ];
 
-    let cart = JSON.parse(localStorage.getItem('kashdeal_cart')) || [];
-    let selectedCategory = 'All';
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
 
-    function init() {
-      renderCategoryPills();
-      renderProducts();
-      updateCartBadge();
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    let cart = readStorage('kashdeal_cart', []);
+    let orders = readStorage('kashdeal_orders', []);
+    let selectedCategory = 'All';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2200);
     }
 
     function switchView(viewName) {
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
-      const activeSec = document.getElementById('view-' + viewName);
-      if (activeSec) activeSec.classList.add('active');
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        if (btn.tagName === 'BUTTON') {
+          btn.classList.toggle('active', btn.dataset.view === viewName);
+        }
+      });
+
+      if (viewName === 'categories') renderCategoryCards();
       if (viewName === 'cart') renderCart();
       if (viewName === 'orders') renderOrders();
       if (viewName === 'profile') loadProfile();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function renderCategoryPills() {
       const container = document.getElementById('categoryPills');
-      container.innerHTML = CATEGORIES.map(cat => `
-        <button class="pill ${cat === selectedCategory ? 'active' : ''}" onclick="selectCategory('${cat}')">${cat}</button>
-      `).join('');
-    }
-
-    function selectCategory(cat) {
-      selectedCategory = cat;
-      renderCategoryPills();
-      filterProducts();
-    }
-
-    function filterProducts() {
-      const query = document.getElementById('searchInput').value.toLowerCase();
-      const filtered = PRODUCTS.filter(p => {
-        const matchesCat = selectedCategory === 'All' || p.category === selectedCategory;
-        const matchesQuery = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
-      });
-      renderProductsGrid('productGrid', filtered);
-    }
-
-    function renderProducts() {
-      filterProducts();
+      container.innerHTML = CATEGORIES.map(cat =>
+        `<button type="button" class="pill ${cat === selectedCategory ? 'active' : ''}" data-cat="${cat}">${cat}</button>`
+      ).join('');
     }
 
     function renderProductsGrid(containerId, list) {
       const el = document.getElementById(containerId);
       if (!el) return;
-      el.innerHTML = list.map(p => `
-        <div class="card">
-          <div class="card-img-wrap">
-            <img src="${p.img}" alt="${p.name}">
-            <span class="cat-tag">${p.category}</span>
-          </div>
-          <div class="card-body">
-            <h4 class="card-title">${p.name}</h4>
-            <div class="card-stock">In Stock — Ready to ship</div>
-            <div class="card-price-row">
-              <span class="price">₹${p.price.toLocaleString()}</span>
-                  function addToCart(productId) {
-      const p = PRODUCTS.find(item => item.id === productId);
-      const exists = cart.find(item => item.id === productId);
-      if (exists) {
-        exists.qty++;
-      } else {
-        cart.push({ ...p, qty: 1 });
-      }
-      localStorage.setItem('kashdeal_cart', JSON.stringify(cart));
-      updateCartBadge();
-      alert(p.name + " added to cart!");
-    }
-
-    function updateCartBadge() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('header-cart-count').textContent = count;
-    }
-
-    function renderCart() {
-      const el = document.getElementById('cartContainer');
-      if (cart.length === 0) {
-        el.innerHTML = '<p>Your cart is empty. Explore our Kashmiri treasures!</p>';
+      if (!list.length) {
+        el.innerHTML = '<div class="panel"><p>No matching products found.</p></div>';
         return;
       }
-      const total = cart.reduce((s, item) => s + (item.price * item.qty), 0);
-      el.innerHTML = cart.map(item => `
-        <div style="display:flex; justify-content:space-between; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid #ddd;">
-          <div><strong>${item.name}</strong> x ${item.qty}</div>
-          <div>₹${(item.price * item.qty).toLocaleString()}</div>
-        </div>
-      `).join('') + `
-        <div style="margin-top:15px; font-size:1.1rem; font-weight:bold;">Total: ₹${total.toLocaleString()}</div>
-        <button class="btn-gold" style="margin-top:15px; width:100%;" onclick="alert('Order placed successfully!')">Place Order (COD)</button>
-      `;
-    }
-
-    function renderOrders() {
-      document.getElementById('ordersList').innerHTML = '<div class="panel"><p>No past orders found.</p></div>';
-    }
-
-    function saveProfile(event) {
-      event.preventDefault();
-      alert("Profile saved!");
-    }
-
-    function loadProfile() {}
-
-    function handleLogin(event) {
-      event.preventDefault();
-      alert("Login successful!");
-      switchView('home');
-    }
-function switchView(viewName) {
-  document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
-  const activeSec = document.getElementById('view-' + viewName);
-  if (activeSec) activeSec.classList.add('active');
-  if (viewName === 'cart') renderCart();
-  if (viewName === 'orders') renderOrders();
-  if (viewName === 'profile') loadProfile();
-}
-
-    init();
-  </script>
-</body>
-</html>
-
-              
+      el.innerHTML = list.map(p => `
+        <div class="card
