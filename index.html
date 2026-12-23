@@ -509,4 +509,62 @@
             <div class="card-stock">In Stock — Ready to ship</div>
             <div class="card-price-row">
               <span class="price">₹${p.price.toLocaleString()}</span>
+                  function addToCart(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      const exists = cart.find(item => item.id === productId);
+      if (exists) {
+        exists.qty++;
+      } else {
+        cart.push({ ...p, qty: 1 });
+      }
+      localStorage.setItem('kashdeal_cart', JSON.stringify(cart));
+      updateCartBadge();
+      alert(p.name + " added to cart!");
+    }
+
+    function updateCartBadge() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('header-cart-count').textContent = count;
+    }
+
+    function renderCart() {
+      const el = document.getElementById('cartContainer');
+      if (cart.length === 0) {
+        el.innerHTML = '<p>Your cart is empty. Explore our Kashmiri treasures!</p>';
+        return;
+      }
+      const total = cart.reduce((s, item) => s + (item.price * item.qty), 0);
+      el.innerHTML = cart.map(item => `
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid #ddd;">
+          <div><strong>${item.name}</strong> x ${item.qty}</div>
+          <div>₹${(item.price * item.qty).toLocaleString()}</div>
+        </div>
+      `).join('') + `
+        <div style="margin-top:15px; font-size:1.1rem; font-weight:bold;">Total: ₹${total.toLocaleString()}</div>
+        <button class="btn-gold" style="margin-top:15px; width:100%;" onclick="alert('Order placed successfully!')">Place Order (COD)</button>
+      `;
+    }
+
+    function renderOrders() {
+      document.getElementById('ordersList').innerHTML = '<div class="panel"><p>No past orders found.</p></div>';
+    }
+
+    function saveProfile(event) {
+      event.preventDefault();
+      alert("Profile saved!");
+    }
+
+    function loadProfile() {}
+
+    function handleLogin(event) {
+      event.preventDefault();
+      alert("Login successful!");
+      switchView('home');
+    }
+
+    init();
+  </script>
+</body>
+</html>
+
               
