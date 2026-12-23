@@ -487,64 +487,7 @@
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;main class="login-card" role="main" aria-label="KASHDEAL Login"&gt;
-    &lt;header class="brand-header"&gt;
-      &lt;h1 class="brand-title"&gt;KASHDEAL&lt;/h1&gt;
-      &lt;p class="brand-subtitle"&gt;Sign in to your account&lt;/p&gt;
-    &lt;/header&gt;
 
-    &lt;form action="/login" method="POST"&gt;
-      &lt;div class="form-group"&gt;
-        &lt;label for="email"&gt;Email or Username&lt;/label&gt;
-        &lt;input type="text" id="email" name="email" placeholder="you@example.com" required /&gt;
-      &lt;/div&gt;
-
-      &lt;div class="form-group"&gt;
-        &lt;label for="password"&gt;Password&lt;/label&gt;
-        &lt;input type="password" id="password" name="password" placeholder="Enter your password" required /&gt;
-      &lt;/div&gt;
-
-      &lt;div class="form-options"&gt;
-        &lt;label class="remember"&gt;
-          &lt;input type="checkbox" name="remember" /&gt;
-          &lt;span&gt;Remember me&lt;/span&gt;
-        &lt;/label&gt;
-        &lt;a href="/forgot-password" class="forgot-link"&gt;Forgot password?&lt;/a&gt;
-      &lt;/div&gt;
-
-      &lt;button type="submit" class="btn-login"&gt;SIGN IN&lt;/button&gt;
-    &lt;/form&gt;
-
-    &lt;footer class="founder-footer"&gt;
-      &lt;p class="signature-label"&gt;Founder&lt;/p&gt;
-      &lt;p class="signature-name"&gt;Founder Signature&lt;/p&gt;
-    &lt;/footer&gt;
-  &lt;/main&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-  
-  <main class="container">
-
-    <!-- 1. HOME / SHOP VIEW -->
-    <section id="view-home" class="view-section active">
-      <div class="hero">
-        <span class="hero-tag">Launching in Baramulla, Jammu & Kashmir</span>
-        <h1>Authentic <span>Kashmiri Heritage</span> Delivered to Your Doorstep</h1>
-        <p>Handpicked Pashmina shawls, Pampore saffron, walnut wood carvings, and Kashmiri crafts direct from verified local artisans.</p>
-        <button class="btn-gold" onclick="document.getElementById('shop-section').scrollIntoView()">Explore Marketplace</button>
-      </div>
-
-      <div id="shop-section" class="search-filter-bar">
-        <input type="text" id="searchInput" class="search-input" placeholder="Search Pashmina, Saffron, Walnut wood..." oninput="renderProducts()" />
-        <div class="category-pills" id="categoryPills"></div>
-      </div>
-
-      <div class="section-title">
-        <span>Featured Treasures</span>
-        <span style="font-size:0.85rem; font-family:'Plus Jakarta Sans'; color:var(--text-muted);" id="productCount"></span>
-      </div>
-      <div class="product-grid" id="productGrid"></div>
-    </section>
 
     <!-- 2. CATEGORIES VIEW -->
     <section id="view-categories" class="view-section">
