@@ -561,6 +561,14 @@
       alert("Login successful!");
       switchView('home');
     }
+function switchView(viewName) {
+  document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+  const activeSec = document.getElementById('view-' + viewName);
+  if (activeSec) activeSec.classList.add('active');
+  if (viewName === 'cart') renderCart();
+  if (viewName === 'orders') renderOrders();
+  if (viewName === 'profile') loadProfile();
+}
 
     init();
   </script>
