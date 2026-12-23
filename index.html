@@ -588,3 +588,169 @@
       }
       el.innerHTML = list.map(p => `
         <div class="card
+        <div class="card">
+          <div class="card-img-wrap">
+            <img src="${p.img}" alt="${p.name}">
+            <span class="cat-tag">${p.category}</span>
+          </div>
+          <div class="card-body">
+            <h4 class="card-title">${p.name}</h4>
+            <div class="card-stock">In Stock — Ready to ship</div>
+            <div class="card-price-row">
+              <span class="price">₹${p.price.toLocaleString()}</span>
+              <button type="button" class="add-btn" data-add="${p.id}">+ Add</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterProducts() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const catOk = selectedCategory === 'All' || p.category === selectedCategory;
+        const qOk = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      renderProductsGrid('productGrid', filtered);
+    }
+
+    function renderCategoryCards() {
+      const el = document.getElementById('categoryCardsGrid');
+      const cats = CATEGORIES.filter(c => c !== 'All');
+      el.innerHTML = cats.map(cat => {
+        const sample = PRODUCTS.find(p => p.category === cat) || PRODUCTS[0];
+        return `
+          <div class="card">
+            <div class="card-img-wrap">
+              <img src="${sample.img}" alt="${cat}">
+            </div>
+            <div class="card-body">
+              <h4 class="card-title">${cat}</h4>
+              <button type="button" class="add-btn" style="margin-top:auto;" data-open-cat="${cat}">Browse Items</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateCartBadge() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('header-cart-count').textContent = count;
+    }
+
+    function addToCart(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+      writeStorage('kashdeal_cart', cart);
+      updateCartBadge();
+      showToast(p.name + ' added to cart');
+    }
+
+    function renderCart() {
+      const el = document.getElementById('cartContainer');
+      if (!cart.length) {
+        el.innerHTML = '<p>Your cart is empty. Explore our Kashmiri treasures.</p>';
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      el.innerHTML =
+        cart.map(item => `
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #dfe6e1;">
+            <div><strong>${item.name}</strong> x ${item.qty}</div>
+            <div>₹${(item.price * item.qty).toLocaleString()}</div>
+          </div>
+        `).join('') +
+        `<div style="margin-top:12px;font-size:1.1rem;font-weight:700;">Total: ₹${total.toLocaleString()}</div>
+         <button type="button" class="btn-gold" id="placeOrderBtn" style="margin-top:14px;width:100%;">Place Order (COD)</button>`;
+    }
+
+    function renderOrders() {
+      const el = document.getElementById('ordersList');
+      if (!orders.length) {
+        el.innerHTML = '<div class="panel"><p>No past orders found.</p></div>';
+        return;
+      }
+      el.innerHTML = orders.map(o => `
+        <div class="panel">
+          <strong>Order #${o.id}</strong> — ₹${o.total.toLocaleString()} (${o.itemsCount} items)
+        </div>
+      `).join('');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      writeStorage('kashdeal_profile', {
+        name: document.getElementById('profName').value,
+        phone: document.getElementById('profPhone').value,
+        address: document.getElementById('profAddress').value
+      });
+      showToast('Profile saved');
+    }
+
+    function loadProfile() {
+      const prof = readStorage('kashdeal_profile', {});
+      document.getElementById('profName').value = prof.name || '';
+      document.getElementById('profPhone').value = prof.phone || '';
+      document.getElementById('profAddress').value = prof.address || '';
+    }
+
+    document.addEventListener('click', (e) => {
+      const viewEl = e.target.closest('[data-view]');
+      if (viewEl) {
+        switchView(viewEl.dataset.view);
+        return;
+      }
+      const catEl = e.target.closest('[data-cat]');
+      if (catEl) {
+        selectedCategory = catEl.dataset.cat;
+        renderCategoryPills();
+        filterProducts();
+        return;
+      }
+      const openCatEl = e.target.closest('[data-open-cat]');
+      if (openCatEl) {
+        selectedCategory = openCatEl.dataset.openCat;
+        renderCategoryPills();
+        filterProducts();
+        switchView('home');
+        return;
+      }
+      const addEl = e.target.closest('[data-add]');
+      if (addEl) {
+        addToCart(Number(addEl.dataset.add));
+        return;
+      }
+      if (e.target.id === 'placeOrderBtn') {
+        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const count = cart.reduce((sum, item) => sum + item.qty, 0);
+        orders.unshift({ id: Date.now().toString().slice(-6), total, itemsCount: count });
+        writeStorage('kashdeal_orders', orders);
+        cart = [];
+        writeStorage('kashdeal_cart', cart);
+        updateCartBadge();
+        renderCart();
+        showToast('Order placed (COD)');
+      }
+    });
+
+    document.getElementById('exploreBtn').addEventListener('click', () => {
+      document.getElementById('shop-section').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('searchInput').addEventListener('input', filterProducts);
+    document.getElementById('profileForm').addEventListener('submit', saveProfile);
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Signed in');
+      switchView('home');
+    });
+
+    renderCategoryPills();
+    filterProducts();
+    updateCartBadge();
+  </script>
+</body>
+</html>
