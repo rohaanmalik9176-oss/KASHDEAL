@@ -457,6 +457,7 @@
         <a onclick="switchView('about')" class="nav-link" data-view="about">About Us</a>
         <a onclick="switchView('contact')" class="nav-link" data-view="contact">Contact</a>
         <a onclick="switchView('support')" class="nav-link" data-view="support">Support</a>
+        
       </nav>
 
       <div class="header-actions">
@@ -467,6 +468,17 @@
       </div>
     </div>
   </header>
+  -- Login / Sign Up View -->
+  <section id="view-login" class="view-section">
+    <div class="panel" style="max-width:420px; margin:24px auto; padding:24px;">
+      <h2 style="color:var(--emerald-dark); margin-bottom:6px;">Welcome to KASHDEAL™</h2>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
+        Login or create an account with your Email (No SMS needed).
+      </p>
+
+      <form id="loginForm" onsubmit="handleAuth(event)">
+        <div style="margin-bottom:12px;">
+          <label style="font-size:0.85rem; font-weight:600;">Full Name (New Users)</label>
 
   <main class="container">
 
