@@ -885,4 +885,80 @@
     renderProducts();
     saveCart();
         </script>
+          <button class="nav-link" data-view="login" onclick="switchView('login')">Login</button>
+            <!-- Login / Sign Up View -->
+  <section id="view-login" class="view-section">
+    <div class="panel" style="max-width:420px; margin:24px auto; padding:24px;">
+      <h2 style="color:var(--emerald-dark); margin-bottom:6px;">Welcome to KASHDEAL™</h2>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
+        Login or create an account with your Email (No SMS needed).
+      </p>
+
+      <form id="loginForm" onsubmit="handleAuth(event)">
+        <div style="margin-bottom:12px;">
+          <label style="font-size:0.85rem; font-weight:600;">Full Name (New Users)</label>
+          <input type="text" id="authName" placeholder="e.g. Rohan Malik" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; margin-top:4px;" />
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label style="font-size:0.85rem; font-weight:600;">Email Address *</label>
+          <input type="email" id="authEmail" required placeholder="you@example.com" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; margin-top:4px;" />
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <label style="font-size:0.85rem; font-weight:600;">Password *</label>
+          <input type="password" id="authPass" required minlength="6" placeholder="Minimum 6 characters" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; margin-top:4px;" />
+        </div>
+
+        <button type="submit" class="btn-gold" style="width:100%; padding:12px; font-size:1rem;">
+          Continue
+        </button>
+      </form>
+
+      <div id="loggedInBox" style="display:none; text-align:center; margin-top:12px;">
+        <p style="color:var(--emerald); font-weight:700;" id="welcomeUserText"></p>
+        <button class="pill" style="margin-top:10px;" onclick="logoutUser()">Logout</button>
+      </div>
+    </div>
+  </section>
+            let currentUser = JSON.parse(localStorage.getItem('kashdeal_user') || 'null');
+
+    function handleAuth(e) {
+      e.preventDefault();
+      const name = document.getElementById('authName').value.trim() || 'Customer';
+      const email = document.getElementById('authEmail').value.trim();
+
+      currentUser = { name, email };
+      localStorage.setItem('kashdeal_user', JSON.stringify(currentUser));
+      updateAuthUI();
+      alert(`Welcome, ${name}! Logged in successfully.`);
+      switchView('home');
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem('kashdeal_user');
+      updateAuthUI();
+      alert('Logged out successfully.');
+    }
+
+    function updateAuthUI() {
+      const form = document.getElementById('loginForm');
+      const box = document.getElementById('loggedInBox');
+      const text = document.getElementById('welcomeUserText');
+      if (!form || !box) return;
+
+      if (currentUser) {
+        form.style.display = 'none';
+        box.style.display = 'block';
+        text.textContent = `Logged in as ${currentUser.name} (${currentUser.email})`;
+      } else {
+        form.style.display = 'block';
+        box.style.display = 'none';
+      }
+    }
+
+    updateAuthUI();
+        
+          
           
