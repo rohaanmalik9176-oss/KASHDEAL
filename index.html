@@ -334,6 +334,21 @@
       <div class="field"><label>Main Category</label><input id="selCategory" type="text" placeholder="Saffron, Pashmina, Dry Fruits..." /></div>
       <div class="field"><label>First Product & Price (₹)</label><input id="selSample" type="text" placeholder="e.g. Mongra Saffron 1g - 899" /></div>
       <button class="btn btn-green" onclick="submitSellerRequest()">Submit Seller Request</button>
+<div class="form-group">
+  <label for="product-image">Product Ki Photo</label>
+  <input 
+    type="file" 
+    id="product-image" 
+    name="productImage" 
+    accept="image/*" 
+    required
+  >
+  <img 
+    id="image-preview" 
+    alt="Photo preview" 
+    style="display:none; width:100%; max-height:200px; object-fit:cover; border-radius:8px; margin-top:10px;"
+  >
+</div>
     </div>
   </div>
 
