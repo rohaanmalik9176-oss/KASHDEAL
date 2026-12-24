@@ -1,0 +1,9 @@
+{
+  "name": "KASHDEAL",
+  "short_name": "KASHDEAL",
+  "description": "Buy Local. Support Kashmir.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000"
+}
