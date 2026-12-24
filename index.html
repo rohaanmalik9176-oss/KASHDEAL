@@ -3,359 +3,796 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KASHDEAL™ — The Treasures of Kashmir</title>
+  <title>KASHDEAL — Kashmir's Local Marketplace</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #152036;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --border: #2a3a58;
-      --ok: #10b981;
-      --err: #ef4444;
+      --green: #0b4f2b;
+      --green-dark: #07361d;
+      --gold: #e5b32b;
+      --gold-soft: #fdf4d7;
+      --bg: #f6f8f5;
+      --card: #ffffff;
+      --text: #15221b;
+      --muted: #5a6b61;
+      --border: #dfe7e1;
+      --danger: #c62828;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; }
+
+    .kashmir-hero {
+      background:
+        linear-gradient(180deg, rgba(7, 54, 29, 0.72) 0%, rgba(7, 54, 29, 0.35) 55%, rgba(246, 248, 245, 1) 100%),
+        url("https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+      color: #fff;
     }
 
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      background: rgba(11, 17, 32, 0.95);
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--green);
+      color: var(--gold); display: grid; place-items: center; font-weight: 900; font-size: 20px;
+      border: 2px solid var(--gold);
+    }
+    .brand-title { font-weight: 900; font-size: 19px; letter-spacing: 0.4px; color: var(--green); }
+    .brand-title span { color: var(--gold); }
+    .brand-sub { font-size: 11px; color: var(--muted); margin-top: -2px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 7px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .pill-btn.admin { background: var(--gold-soft); border-color: var(--gold); color: var(--green-dark); }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 14px; }
+
+    .login-wrap {
+      min-height: calc(100vh - 64px);
+      display: grid; place-items: center; padding: 18px;
+      background:
+        linear-gradient(180deg, rgba(7,54,29,0.78), rgba(7,54,29,0.55)),
+        url("https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+    }
+    .login-card {
+      width: 100%; max-width: 430px; background: rgba(255,255,255,0.97);
+      border-radius: 24px; padding: 24px; border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+    .login-logo {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 10px;
+      background: var(--green); color: var(--gold); border: 3px solid var(--gold);
+      display: grid; place-items: center; font-size: 28px; font-weight: 900;
+    }
+    .login-title { text-align: center; font-size: 24px; font-weight: 900; color: var(--green-dark); }
+    .login-sub { text-align: center; font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--green-dark); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid #c9d6cd; font-size: 14px; background: #fff;
+    }
+    .btn {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: none;
+      font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 6px;
+    }
+    .btn-gold { background: linear-gradient(135deg, #f3cb4c, #d49b14); color: var(--green-dark); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-outline { background: #fff; color: var(--green-dark); border: 1.5px solid var(--green); }
+    .login-footer {
+      margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border);
+      text-align: center; font-size: 12px; color: var(--muted);
     }
 
-    .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.4px;
+    .hero-box {
+      border-radius: 20px; padding: 22px; margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(11,79,43,0.12);
+    }
+    .loc-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green); color: #fff; padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    .hero-box h1 { font-size: 28px; line-height: 1.15; margin-bottom: 6px; }
+    .hero-box p { font-size: 14px; opacity: 0.95; margin-bottom: 14px; }
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-row input {
+      flex: 1; min-width: 210px; padding: 11px 14px; border-radius: 12px; border: none; font-size: 14px;
     }
 
-    .brand span { color: var(--accent); }
-    .brand small { color: var(--muted); font-weight: 500; margin-left: 6px; }
-
-    nav { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    button {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 600;
+    .cat-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
+    .cat-chip {
+      flex: 0 0 auto; background: #fff; border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
+    .cat-chip.active { background: var(--green); color: #fff; border-color: var(--green); }
 
-    button:hover { border-color: var(--accent); }
-
-    button.primary {
-      background: var(--accent);
-      color: #0b1120;
-      border-color: var(--accent);
-    }
-
-    button.primary:hover { background: var(--accent-hover); }
-
-    main {
-      max-width: 1060px;
-      margin: 24px auto;
-      padding: 0 16px 56px;
-    }
-
-    .view { display: none; }
-    .view.active { display: block; }
-
-    .hero {
-      background: linear-gradient(135deg, #172540, #0f172a);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 { margin: 0 0 8px; font-size: 1.8rem; }
-    .hero p { margin: 0; color: var(--muted); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-    }
-
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 10px; }
+    .section-head h2 { font-size: 18px; font-weight: 900; color: var(--green-dark); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column;
     }
+    .card img { width: 100%; height: 150px; object-fit: cover; background: #eef3ef; }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .badge { align-self: flex-start; font-size: 11px; font-weight: 800; background: var(--gold-soft); color: var(--green-dark); padding: 3px 8px; border-radius: 999px; }
+    .title { font-weight: 800; font-size: 15px; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; }
+    .price { font-weight: 900; font-size: 16px; color: var(--green); }
+    .mrp { font-size: 12px; color: var(--muted); text-decoration: line-through; }
 
-    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
-    .price { color: var(--accent); font-weight: 800; font-size: 1.1rem; }
-
-    label { display: block; font-size: 0.92rem; color: var(--muted); }
-
-    input {
-      width: 100%;
-      padding: 10px 12px;
-      margin: 6px 0 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0b1120;
-      color: var(--text);
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+    .order-item, .admin-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap;
     }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 14px; padding: 12px; }
+    .stat .num { font-size: 22px; font-weight: 900; color: var(--green-dark); }
+    .stat .lbl { font-size: 12px; color: var(--muted); }
+    .status-pill { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--green-dark); }
+    .approve-btn { background: var(--green); color: #fff; border: none; padding: 7px 11px; border-radius: 9px; font-weight: 700; cursor: pointer; }
+    .danger-btn { background: var(--danger); color: #fff; border: none; padding: 7px 11px; border-radius: 9px; font-weight: 700; cursor: pointer; }
 
-    .msg {
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid var(--ok);
-      display: none;
-      font-size: 0.95rem;
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0,0,0,0.55); display: grid; place-items: center; padding: 14px;
     }
+    .qty-box { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 800; cursor: pointer; }
 
-    .msg.error {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: var(--err);
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: #fff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
     }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
+    .nav-btn {
+      background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; padding: 4px;
     }
-
-    .actions {
-      margin-top: 14px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .status-pill {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
+    .nav-btn.active { color: var(--green); }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      KASHDEAL<span>™</span>
-      <small>Srinagar &amp; Baramulla, J&amp;K</small>
+
+  <header class="topbar">
+    <div class="brand" onclick="goTab('home')">
+      <div class="brand-badge">K</div>
+      <div>
+        <div class="brand-title">KASH<span>DEAL</span></div>
+        <div class="brand-sub">Kashmir's Local Marketplace</div>
+      </div>
     </div>
-    <nav>
-      <button type="button" onclick="switchView('shop')">Shop</button>
-      <button type="button" onclick="switchView('cart')">Cart (<span id="cartCount">0</span>)</button>
-      <button type="button" onclick="switchView('login')">Sign In</button>
-      <button type="button" onclick="switchView('seller')">Seller PIN</button>
-      <button type="button" onclick="switchView('admin')">Admin</button>
-    </nav>
+    <div class="top-actions">
+      <button class="pill-btn admin" onclick="openAdminGate()">Admin</button>
+      <button class="pill-btn" id="authTopBtn" onclick="handleTopAuth()">Login</button>
+    </div>
   </header>
 
-  <main>
-    <!-- SHOP VIEW -->
-    <section id="view-shop" class="view active">
-      <div class="hero">
-        <div class="status-pill" id="sessionStatus">Guest Mode</div>
-        <h1>The Treasures of Kashmir</h1>
-        <p>Handpicked crafts, saffron, and heritage goods — single-file app with instant WhatsApp ordering.</p>
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">K</div>
+      <h1 class="login-title">Welcome to KASHDEAL</h1>
+      <p class="login-sub">Buy Local. Sell Local. Grow Kashmir.</p>
+
+      <div class="field">
+        <label>Full Name</label>
+        <input id="loginName" type="text" placeholder="Your Name" />
       </div>
-      <div class="grid" id="productGrid"></div>
+      <div class="field">
+        <label>Email Address</label>
+        <input id="loginEmail" type="email" placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label>Phone Number (Optional)</label>
+        <input id="loginPhone" type="tel" placeholder="+91 XXXXX XXXXX" />
+      </div>
+
+      <button class="btn btn-gold" onclick="loginUser()">Sign In & Open Store</button>
+      <button class="btn btn-outline" onclick="quickDemoLogin()">Continue as Guest (Demo)</button>
+      <button class="btn btn-outline" onclick="openSellerModal()">Become a Seller</button>
+      <button class="btn btn-green" onclick="openAdminGate()">Open Admin Panel (PIN: 1234)</button>
+
+      <div class="login-footer">
+        Founder & CEO: <strong>Rohan Malik</strong> • KASHDEAL | Jammu & Kashmir
+      </div>
+    </div>
+  </section>
+
+  <main id="appView" class="container hidden">
+    <section id="tab-home">
+      <div class="kashmir-hero hero-box">
+        <div class="loc-chip">Baramulla & Srinagar • Fast Delivery</div>
+        <h1>Shop Local. Support Kashmir.</h1>
+        <p>Authentic Pashmina, Saffron, Walnuts, Handicrafts & Traditional Pheran.</p>
+        <div class="search-row">
+          <input id="searchInput" type="text" placeholder="Search products, shops..." oninput="renderProducts()" />
+          <button class="pill-btn admin" onclick="goTab('categories')">Categories</button>
+        </div>
+      </div>
+
+      <div class="cat-strip" id="categoryStrip"></div>
+
+      <div class="section-head">
+        <h2>Best Deals</h2>
+        <span id="productCount" style="font-size:12px;color:var(--muted);"></span>
+      </div>
+      <div class="grid" id="productsGrid"></div>
     </section>
 
-    <!-- CART VIEW -->
-    <section id="view-cart" class="view">
-      <h2>Your Cart</h2>
-      <div class="card" id="cartList"></div>
-      <div class="actions">
-        <button type="button" class="primary" onclick="orderWhatsApp()">Order on WhatsApp</button>
-        <button type="button" onclick="clearCart()">Clear Cart</button>
+    <section id="tab-categories" class="hidden">
+      <div class="panel">
+        <h2 style="margin-bottom:10px;color:var(--green-dark);">Browse Categories</h2>
+        <div id="categoryButtons" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </div>
+      <div class="grid" id="categoryProductsGrid"></div>
+    </section>
+
+    <section id="tab-cart" class="hidden">
+      <div class="panel">
+        <h2 style="margin-bottom:10px;color:var(--green-dark);">Shopping Cart</h2>
+        <div id="cartItems"></div>
+        <div style="margin-top:12px;font-size:17px;font-weight:900;">Total: ₹<span id="cartTotal">0</span></div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:10px;color:var(--green-dark);">Delivery & Payment</h3>
+        <div class="field"><label>Customer Name</label><input id="shipName" type="text" /></div>
+        <div class="field"><label>Phone Number</label><input id="shipPhone" type="tel" placeholder="+91 98XXXXXXXX" /></div>
+        <div class="field"><label>Address (District / Town)</label><textarea id="shipAddress" rows="2" placeholder="Baramulla / Srinagar, J&K"></textarea></div>
+        <div class="field">
+          <label>Payment Method</label>
+          <select id="payMethod">
+            <option value="COD">Cash on Delivery (COD)</option>
+            <option value="UPI">UPI / QR (Local)</option>
+          </select>
+        </div>
+        <button class="btn btn-green" onclick="placeOrder()">Place Order in App</button>
       </div>
     </section>
 
-    <!-- LOGIN VIEW -->
-    <section id="view-login" class="view">
-      <div class="card" style="max-width:420px;">
-        <h2>Sign In</h2>
-        <form id="loginForm" onsubmit="handleLogin(event)">
-          <label for="loginEmail">Email</label>
-          <input id="loginEmail" type="email" required placeholder="demo@kashdeal.in" />
-
-          <label for="loginPass">Password</label>
-          <input id="loginPass" type="password" required placeholder="••••••••" />
-
-          <button type="submit" class="primary">SIGN IN</button>
-        </form>
-        <div id="loginMsg" class="msg"></div>
+    <section id="tab-orders" class="hidden">
+      <div class="panel">
+        <h2 style="margin-bottom:10px;color:var(--green-dark);">Your Orders</h2>
+        <div id="ordersList"></div>
       </div>
     </section>
 
-    <!-- SELLER VIEW -->
-    <section id="view-seller" class="view">
-      <div class="card" style="max-width:420px;">
-        <h2>Seller Panel</h2>
-        <form onsubmit="handlePin(event, 'seller')">
-          <label for="sellerPin">Seller PIN (Demo: 1234)</label>
-          <input id="sellerPin" type="password" inputmode="numeric" maxlength="6" required placeholder="1234" />
-          <button type="submit" class="primary">Unlock Seller</button>
-        </form>
-        <div id="sellerMsg" class="msg"></div>
+    <section id="tab-account" class="hidden">
+      <div class="panel">
+        <h2 style="margin-bottom:8px;color:var(--green-dark);">Account</h2>
+        <p id="accountInfo" style="margin-bottom:12px;color:var(--muted);"></p>
+        <button class="btn btn-outline" onclick="openSellerModal()">Become a Seller</button>
+        <button class="btn btn-gold" onclick="openAdminGate()">Open Admin Panel</button>
+        <button class="btn btn-outline" onclick="logoutUser()">Logout</button>
       </div>
     </section>
 
-    <!-- ADMIN VIEW -->
-    <section id="view-admin" class="view">
-      <div class="card" style="max-width:420px;">
-        <h2>Admin Panel</h2>
-        <form onsubmit="handlePin(event, 'admin')">
-          <label for="adminPin">Admin PIN (Demo: 9999)</label>
-          <input id="adminPin" type="password" inputmode="numeric" maxlength="6" required placeholder="9999" />
-          <button type="submit" class="primary">Unlock Admin</button>
-        </form>
-        <div id="adminMsg" class="msg"></div>
+    <section id="tab-admin" class="hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <h2 style="color:var(--green-dark);">KASHDEAL Admin Panel</h2>
+          <button class="pill-btn" onclick="resetDemoData()">Reset Demo Data</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat"><div class="num" id="statProducts">0</div><div class="lbl">Products</div></div>
+          <div class="stat"><div class="num" id="statOrders">0</div><div class="lbl">Orders</div></div>
+          <div class="stat"><div class="num">₹<span id="statRevenue">0</span></div><div class="lbl">Total Revenue</div></div>
+        </div>
+
+        <h3 style="margin-bottom:8px;color:var(--green-dark);">Add New Product</h3>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;">
+          <input id="admName" type="text" placeholder="Product Name" style="padding:10px;border:1px solid #c9d6cd;border-radius:10px;" />
+          <input id="admCategory" type="text" placeholder="Category (e.g. Saffron)" style="padding:10px;border:1px solid #c9d6cd;border-radius:10px;" />
+          <input id="admPrice" type="number" placeholder="Price (₹)" style="padding:10px;border:1px solid #c9d6cd;border-radius:10px;" />
+          <input id="admMrp" type="number" placeholder="MRP (₹)" style="padding:10px;border:1px solid #c9d6cd;border-radius:10px;" />
+        </div>
+        <button class="btn btn-green" onclick="adminAddProduct()">Add Product to Store</button>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:8px;color:var(--green-dark);">Seller Applications</h3>
+        <div id="adminSellersList"></div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:8px;color:var(--green-dark);">Manage Products</h3>
+        <div id="adminProductsList"></div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:8px;color:var(--green-dark);">Manage Orders</h3>
+        <div id="adminOrdersList"></div>
       </div>
     </section>
   </main>
 
-  <script>
-    const WHATSAPP_NUMBER = "919999999999";
-    const SELLER_PIN = "1234";
-    const ADMIN_PIN = "9999";
+  <div id="sellerModal" class="modal-backdrop hidden">
+    <div class="panel" style="width:100%;max-width:440px;margin:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:var(--green-dark);">Become a KASHDEAL Seller</h3>
+        <button class="pill-btn" onclick="closeSellerModal()">Close</button>
+      </div>
+      <div class="field"><label>Shop / Brand Name</label><input id="selShop" type="text" placeholder="e.g. Pampore Saffron House" /></div>
+      <div class="field"><label>Owner Name</label><input id="selOwner" type="text" placeholder="Your Full Name" /></div>
+      <div class="field"><label>Phone Number</label><input id="selPhone" type="tel" placeholder="+91 9XXXXXXXXX" /></div>
+      <div class="field">
+        <label>Location</label>
+        <select id="selCity">
+          <option>Srinagar</option>
+          <option>Baramulla</option>
+          <option>Sopore</option>
+          <option>Anantnag</option>
+        </select>
+      </div>
+      <div class="field"><label>Main Category</label><input id="selCategory" type="text" placeholder="Saffron, Pashmina, Dry Fruits..." /></div>
+      <div class="field"><label>First Product & Price (₹)</label><input id="selSample" type="text" placeholder="e.g. Mongra Saffron 1g - 899" /></div>
+      <button class="btn btn-green" onclick="submitSellerRequest()">Submit Seller Request</button>
+    </div>
+  </div>
 
-    const PRODUCTS = [
-      { id: 1, name: "Kani Pashmina Shawl", origin: "Kashmir Handloom", price: 8500 },
-      { id: 2, name: "Mogra Kashmiri Saffron (2g)", origin: "Pampore Harvest", price: 1450 },
-      { id: 3, name: "Walnut Wood Jewelry Box", origin: "Srinagar Carving", price: 2200 },
-      { id: 4, name: "Kahwa Brass Samovar Set", origin: "Traditional Metalwork", price: 4900 }
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button class="nav-btn active" data-tab="home" onclick="goTab('home')">🏠<span>Home</span></button>
+    <button class="nav-btn" data-tab="categories" onclick="goTab('categories')">🗂️<span>Categories</span></button>
+    <button class="nav-btn" data-tab="cart" onclick="goTab('cart')">🛒<span>Cart (<span id="cartCount">0</span>)</span></button>
+    <button class="nav-btn" data-tab="orders" onclick="goTab('orders')">📦<span>Orders</span></button>
+    <button class="nav-btn" data-tab="account" onclick="goTab('account')">👤<span>Account</span></button>
+  </nav>
+
+  <script>
+const SUPABASE_URL = "https://ppwkywxjprhrmhuqvggy.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_yvKWH8mfV45IE1WCRLZqhA_Km1khRoX";
+    const ADMIN_PIN = "1234";
+    function svgImg(label, bg1, bg2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="700" height="420">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/>
+        </linearGradient></defs>
+        <rect width="700" height="420" fill="url(#g)"/>
+        <circle cx="585" cy="95" r="70" fill="rgba(229,179,43,0.22)"/>
+        <text x="42" y="215" fill="#fff" font-size="42" font-family="system-ui,sans-serif" font-weight="800">${label}</text>
+        <text x="42" y="262" fill="#fdf4d7" font-size="22" font-family="system-ui,sans-serif">KASHDEAL • Kashmir Local</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const FALLBACK_IMG = svgImg("KASHDEAL", "#07361d", "#0b4f2b");
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "Kashmiri Shawl", category: "Pashmina & Shawls", price: 1999, mrp: 2499, badge: "-20%", img: svgImg("Kashmiri Shawl", "#0b4f2b", "#2d6a4f") },
+      { id: 2, name: "Pure Saffron (1g)", category: "Saffron", price: 849, mrp: 999, badge: "-15%", img: svgImg("Pure Saffron 1g", "#7c2d12", "#d97706") },
+      { id: 3, name: "Kashmiri Walnuts (1kg)", category: "Dry Fruits", price: 449, mrp: 499, badge: "-10%", img: svgImg("Kashmiri Walnuts", "#451a03", "#92400e") },
+      { id: 4, name: "Traditional Pheran", category: "Clothing", price: 1499, mrp: 1999, badge: "-25%", img: svgImg("Traditional Pheran", "#1e3a8a", "#0b4f2b") },
+      { id: 5, name: "Walnut Wood Bowl", category: "Handicrafts", price: 799, mrp: 1099, badge: "Local", img: svgImg("Walnut Wood Bowl", "#3f2e21", "#a16207") }
     ];
 
-    let cart = [];
+    const DEFAULT_ORDERS = [
+      { id: "KD202601", customer: "Aadil Mir", phone: "+91 9906000000", address: "Baramulla, J&K", payment: "COD", total: 1999, status: "Out for Delivery", items: ["Kashmiri Shawl x1"] }
+    ];
 
-    function switchView(name) {
-      document.querySelectorAll(".view").forEach((el) => el.classList.remove("active"));
-      const target = document.getElementById("view-" + name);
-      if (target) target.classList.add("active");
-      if (name === "cart") renderCart();
+    let state = {
+      user: JSON.parse(localStorage.getItem("kd_user") || "null"),
+      products: JSON.parse(localStorage.getItem("kd_products") || "null") || DEFAULT_PRODUCTS,
+      cart: JSON.parse(localStorage.getItem("kd_cart") || "[]"),
+      orders: JSON.parse(localStorage.getItem("kd_orders") || "null") || DEFAULT_ORDERS,
+      sellerRequests: JSON.parse(localStorage.getItem("kd_seller_requests") || "[]"),
+      selectedCategory: "All",
+      adminUnlocked: false
+    };
+
+    function saveState() {
+      localStorage.setItem("kd_user", JSON.stringify(state.user));
+      localStorage.setItem("kd_products", JSON.stringify(state.products));
+      localStorage.setItem("kd_cart", JSON.stringify(state.cart));
+      localStorage.setItem("kd_orders", JSON.stringify(state.orders));
+      localStorage.setItem("kd_seller_requests", JSON.stringify(state.sellerRequests));
+    }
+
+    function syncViews() {
+      const loggedIn = !!state.user;
+      document.getElementById("loginView").classList.toggle("hidden", loggedIn);
+      document.getElementById("appView").classList.toggle("hidden", !loggedIn);
+      document.getElementById("bottomNav").classList.toggle("hidden", !loggedIn);
+      document.getElementById("authTopBtn").textContent = loggedIn ? "Logout" : "Login";
+
+      if (loggedIn) {
+        document.getElementById("shipName").value = state.user.name || "";
+        document.getElementById("shipPhone").value = state.user.phone || "";
+        document.getElementById("accountInfo").textContent = `${state.user.name} (${state.user.email})`;
+        renderCategories();
+        renderProducts();
+        renderCart();
+        renderOrders();
+        renderAdmin();
+      }
+    }
+
+    function handleTopAuth() {
+      if (state.user) logoutUser();
+      else syncViews();
+    }
+
+    function loginUser() {
+      const name = document.getElementById("loginName").value.trim() || "Kashdeal Shopper";
+      const email = document.getElementById("loginEmail").value.trim();
+      const phone = document.getElementById("loginPhone").value.trim();
+      if (!email || !email.includes("@")) {
+        alert("Please enter a valid email address.");
+        return;
+      }
+      state.user = { name, email, phone };
+      saveState();
+      syncViews();
+      goTab("home");
+    }
+
+    function quickDemoLogin() {
+      state.user = { name: "Guest User", email: "guest@kashdeal.local", phone: "" };
+      saveState();
+      syncViews();
+      goTab("home");
+    }
+
+    function logoutUser() {
+      state.user = null;
+      state.adminUnlocked = false;
+      saveState();
+      syncViews();
+    }
+
+    function openAdminGate() {
+      const pin = prompt("Enter Admin PIN (default: 1234):");
+      if (pin === ADMIN_PIN) {
+        if (!state.user) {
+          state.user = { name: "Admin", email: "admin@kashdeal.local", phone: "" };
+          saveState();
+        }
+        state.adminUnlocked = true;
+        syncViews();
+        goTab("admin");
+      } else if (pin !== null) {
+        alert("Wrong Admin PIN.");
+      }
+    }
+
+    function goTab(tab) {
+      if (tab === "admin" && !state.adminUnlocked) {
+        openAdminGate();
+        return;
+      }
+      ["home", "categories", "cart", "orders", "account", "admin"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderProducts() {
-      const grid = document.getElementById("productGrid");
-      grid.innerHTML = PRODUCTS.map((p) => `
+    function renderCategories() {
+      const cats = ["All", ...new Set(state.products.map(p => p.category))];
+      document.getElementById("categoryStrip").innerHTML = cats.map(c =>
+        `<button class="cat-chip ${state.selectedCategory === c ? "active" : ""}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
+      ).join("");
+      document.getElementById("categoryButtons").innerHTML = cats.map(c =>
+        `<button class="pill-btn ${state.selectedCategory === c ? "admin" : ""}" onclick="selectCategory('${c.replace(/'/g, "\\'")}', true)">${c}</button>`
+      ).join("");
+    }
+
+    function selectCategory(cat, renderCatGrid = false) {
+      state.selectedCategory = cat;
+      renderCategories();
+      renderProducts();
+      if (renderCatGrid) renderCategoryTabGrid();
+    }
+
+    function productCardHTML(p) {
+      return `
         <div class="card">
-          <h3>${p.name}</h3>
-          <div class="meta">${p.origin}</div>
-          <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
-          <div class="actions">
-            <button type="button" class="primary" onclick="addToCart(${p.id})">Add to Cart</button>
+          <img src="${p.img || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.name}" />
+          <div class="card-body">
+            <span class="badge">${p.badge || p.category}</span>
+            <div class="title">${p.name}</div>
+            <div style="font-size:12px;color:var(--muted);">${p.category}</div>
+            <div class="price-row">
+              <span class="price">₹${p.price}</span>
+              ${p.mrp ? `<span class="mrp">₹${p.mrp}</span>` : ""}
+            </div>
+            <button class="btn btn-green" onclick="addToCart(${p.id})">Add to Cart</button>
           </div>
+        </div>
+      `;
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById("searchInput")?.value || "").toLowerCase();
+      const filtered = state.products.filter(p =>
+        (state.selectedCategory === "All" || p.category === state.selectedCategory) &&
+        (p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+      );
+      document.getElementById("productCount").textContent = `${filtered.length} items`;
+      document.getElementById("productsGrid").innerHTML = filtered.map(productCardHTML).join("") || "<p>No products found.</p>";
+      renderCategoryTabGrid();
+    }
+
+    function renderCategoryTabGrid() {
+      const filtered = state.products.filter(p => state.selectedCategory === "All" || p.category === state.selectedCategory);
+      document.getElementById("categoryProductsGrid").innerHTML = filtered.map(productCardHTML).join("");
+    }
+
+    function addToCart(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+      const existing = state.cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      saveState();
+      renderCart();
+      alert(`${prod.name} cart mein add ho gaya!`);
+    }
+
+    function changeQty(id, delta) {
+      const item = state.cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter(i => i.id !== id);
+      saveState();
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = total;
+      document.getElementById("cartItems").innerHTML = state.cart.length
+        ? state.cart.map(i => `
+            <div class="order-item">
+              <div><strong>${i.name}</strong> — ₹${i.price} each</div>
+              <div class="qty-box">
+                <button class="qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
+                <strong>${i.qty}</strong>
+                <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+                <button class="pill-btn" onclick="removeCartItem(${i.id})">Remove</button>
+              </div>
+            </div>
+          `).join("")
+        : "<p style='color:var(--muted);'>Cart khali hai.</p>";
+    }
+
+    function removeCartItem(id) {
+      state.cart = state.cart.filter(i => i.id !== id);
+      saveState();
+      renderCart();
+    }
+
+    function placeOrder() {
+      if (!state.cart.length) {
+        alert("Pehle cart mein koi product add karein.");
+        return;
+      }
+      const name = document.getElementById("shipName").value.trim();
+      const phone = document.getElementById("shipPhone").value.trim();
+      const address = document.getElementById("shipAddress").value.trim();
+      const payment = document.getElementById("payMethod").value;
+      if (!name || !phone || !address) {
+        alert("Name, phone aur address bhariye.");
+        return;
+      }
+      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const order = {
+        id: "KD" + Date.now().toString().slice(-6),
+        customer: name,
+        phone,
+        address,
+        payment,
+        total,
+        status: "Placed",
+        items: state.cart.map(i => `${i.name} x${i.qty}`)
+      };
+      state.orders.unshift(order);
+      state.cart = [];
+      saveState();
+      renderCart();
+      renderOrders();
+      renderAdmin();
+      goTab("orders");
+      alert(`Order ${order.id} (${payment}) place ho gaya!`);
+    }
+
+    function renderOrders() {
+      document.getElementById("ordersList").innerHTML = state.orders.map(o => `
+        <div class="order-item">
+          <div>
+            <strong>Order #${o.id}</strong> • ₹${o.total} • ${o.payment || "COD"}
+            <div style="font-size:12px;color:var(--muted);">${o.items.join(", ")} — ${o.address}</div>
+          </div>
+          <span class="badge">${o.status}</span>
         </div>
       `).join("");
     }
 
-    function addToCart(id) {
-      const item = PRODUCTS.find((p) => p.id === id);
-      if (!item) return;
-      const existing = cart.find((c) => c.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...item, qty: 1 });
-      updateCartCount();
+    function openSellerModal() {
+      document.getElementById("sellerModal").classList.remove("hidden");
+      if (state.user) {
+        document.getElementById("selOwner").value = state.user.name || "";
+        document.getElementById("selPhone").value = state.user.phone || "";
+      }
     }
 
-    function updateCartCount() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cartCount").textContent = count;
+    function closeSellerModal() {
+      document.getElementById("sellerModal").classList.add("hidden");
     }
 
-    function renderCart() {
-      const box = document.getElementById("cartList");
-      if (!cart.length) {
-        box.innerHTML = "<p class='meta' style='margin:0;'>Cart khali hai. Shop se koi item add karein.</p>";
+    function submitSellerRequest() {
+      const shop = document.getElementById("selShop").value.trim();
+      const owner = document.getElementById("selOwner").value.trim();
+      const phone = document.getElementById("selPhone").value.trim();
+      const city = document.getElementById("selCity").value;
+      const category = document.getElementById("selCategory").value.trim() || "Local";
+      const sample = document.getElementById("selSample").value.trim() || `${shop} Special - 599`;
+
+      if (!shop || !owner || !phone) {
+        alert("Shop name, owner name aur phone bhariye.");
         return;
       }
-      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      box.innerHTML =
-        cart.map((item) => `
-          <div class="row">
-            <span>${item.name} × ${item.qty}</span>
-            <strong>₹${(item.price * item.qty).toLocaleString("en-IN")}</strong>
-          </div>
-        `).join("") +
-        `<div class="row"><strong>Total</strong><strong>₹${total.toLocaleString("en-IN")}</strong></div>`;
+
+      state.sellerRequests.unshift({
+        id: "SL" + Date.now().toString().slice(-5),
+        shop, owner, phone, city, category, sample,
+        status: "Pending"
+      });
+      saveState();
+      if (state.user) renderAdmin();
+      closeSellerModal();
+      alert("Seller request submit ho gayi! Admin PIN 1234 se approve kar sakte hain.");
     }
 
-    function clearCart() {
-      cart = [];
-      updateCartCount();
+    function approveSeller(id) {
+      const req = state.sellerRequests.find(s => s.id === id);
+      if (!req) return;
+      req.status = "Approved";
+
+      const parts = req.sample.split("-");
+      const name = (parts[0] || `${req.shop} Item`).trim();
+      const price = Number((parts[1] || "599").replace(/[^\d]/g, "")) || 599;
+
+      state.products.unshift({
+        id: Date.now(),
+        name: `${name} (${req.city})`,
+        category: req.category,
+        price,
+        mrp: Math.round(price * 1.2),
+        badge: "Seller",
+        img: svgImg(name, "#07361d", "#b45309")
+      });
+
+      saveState();
+      renderCategories();
+      renderProducts();
+      renderAdmin();
+    }
+
+    function rejectSeller(id) {
+      const req = state.sellerRequests.find(s => s.id === id);
+      if (!req) return;
+      req.status = "Rejected";
+      saveState();
+      renderAdmin();
+    }
+
+    function adminAddProduct() {
+      const name = document.getElementById("admName").value.trim();
+      const category = document.getElementById("admCategory").value.trim() || "Local";
+      const price = Number(document.getElementById("admPrice").value);
+      const mrp = Number(document.getElementById("admMrp").value) || price;
+      if (!name || !price) {
+        alert("Product name aur price zaroori hai.");
+        return;
+      }
+      state.products.unshift({
+        id: Date.now(),
+        name, category, price, mrp,
+        badge: "New",
+        img: svgImg(name, "#0b4f2b", "#07361d")
+      });
+      saveState();
+      document.getElementById("admName").value = "";
+      document.getElementById("admCategory").value = "";
+      document.getElementById("admPrice").value = "";
+      document.getElementById("admMrp").value = "";
+      renderCategories();
+      renderProducts();
+      renderAdmin();
+      alert("Product store mein add ho gaya!");
+    }
+
+    function adminDeleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      renderCategories();
+      renderProducts();
+      renderAdmin();
+    }
+
+    function adminUpdateOrderStatus(id, status) {
+      const order = state.orders.find(o => o.id === id);
+      if (order) {
+        order.status = status;
+        saveState();
+        renderOrders();
+        renderAdmin();
+      }
+    }
+
+    function renderAdmin() {
+      document.getElementById("statProducts").textContent = state.products.length;
+      document.getElementById("statOrders").textContent = state.orders.length;
+      document.getElementById("statRevenue").textContent = state.orders.reduce((s, o) => s + Number(o.total || 0), 0);
+
+      document.getElementById("adminSellersList").innerHTML = state.sellerRequests.length
+        ? state.sellerRequests.map(s => `
+            <div class="admin-row">
+              <div>
+                <strong>${s.shop}</strong> (${s.city}) — ${s.owner} • ${s.phone}
+                <div style="font-size:12px;color:var(--muted);">${s.category} | Sample: ${s.sample}</div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span class="status-pill">${s.status}</span>
+                ${s.status === "Pending" ? `
+                  <button class="approve-btn" onclick="approveSeller('${s.id}')">Approve</button>
+                  <button class="danger-btn" onclick="rejectSeller('${s.id}')">Reject</button>
+                ` : ""}
+              </div>
+            </div>
+          `).join("")
+        : "<p style='color:var(--muted);'>Koi seller request nahi hai.</p>";
+
+      document.getElementById("adminProductsList").innerHTML = state.products.map(p => `
+        <div class="admin-row">
+          <div><strong>${p.name}</strong> (${p.category}) — ₹${p.price}</div>
+          <button class="danger-btn" onclick="adminDeleteProduct(${p.id})">Delete</button>
+        </div>
+      `).join("");
+
+      document.getElementById("adminOrdersList").innerHTML = state.orders.map(o => `
+        <div class="admin-row">
+          <div><strong>#${o.id}</strong> — ${o.customer} (₹${o.total})</div>
+          <select onchange="adminUpdateOrderStatus('${o.id}', this.value)" style="padding:6px 10px;border-radius:8px;">
+            <option ${o.status === "Placed" ? "selected" : ""}>Placed</option>
+            <option ${o.status === "Packed" ? "selected" : ""}>Packed</option>
+            <option ${o.status === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
+            <option ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
+          </select>
+        </div>
+      `).join("");
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem("kd_products");
+      localStorage.removeItem("kd_orders");
+      localStorage.removeItem("kd_cart");
+      localStorage.removeItem("kd_seller_requests");
+      state.products = [...DEFAULT_PRODUCTS];
+      state.orders = [...DEFAULT_ORDERS];
+      state.cart = [];
+      state.sellerRequests = [];
+      saveState();
+      renderCategories();
+      renderProducts();
       renderCart();
+      renderOrders();
+      renderAdmin();
+      alert("Demo data reset ho gaya.");
     }
 
-    function orderWhatsApp() {
-      if (!cart.length) {
-        alert("Pehle cart mein koi item add karein.");
-        return;
-      }
-      const lines = cart.map((i) => `- ${i.name} x${i.qty} (₹${i.price * i.qty})`);
-      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const text = encodeURIComponent(`KASHDEAL™ Order:\n${lines.join("\n")}\nTotal: ₹${total}`);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener");
-    }
-
-    function handleLogin(event) {
-      event.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim();
-      const msg = document.getElementById("loginMsg");
-      msg.classList.remove("error");
-      msg.style.display = "block";
-      msg.textContent = `Signed in as ${email} (demo mode — 404 redirect fixed).`;
-      document.getElementById("sessionStatus").textContent = `Signed in: ${email}`;
-    }
-
-    function handlePin(event, role) {
-      event.preventDefault();
-      const input = document.getElementById(role === "seller" ? "sellerPin" : "adminPin");
-      const msg = document.getElementById(role === "seller" ? "sellerMsg" : "adminMsg");
-      const expected = role === "seller" ? SELLER_PIN : ADMIN_PIN;
-      msg.style.display = "block";
-
-      if (input.value.trim() === expected) {
-        msg.classList.remove("error");
-        msg.textContent = `${role.toUpperCase()} panel unlocked.`;
-        document.getElementById("sessionStatus").textContent = `${role.toUpperCase()} Mode`;
-      } else {
-        msg.classList.add("error");
-        msg.textContent = "Galat PIN. Dobara try karein.";
-      }
-    }
-
-    renderProducts();
-    updateCartCount();
+    syncViews();
   </script>
 </body>
 </html>
