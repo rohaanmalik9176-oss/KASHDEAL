@@ -811,5 +811,12 @@ const SUPABASE_ANON_KEY = "sb_publishable_yvKWH8mfV45IE1WCRLZqhA_Km1khRoX";
 
     syncViews();
   </script>
+ <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js');
+    });
+  }
+</script>
 </body>
 </html>
