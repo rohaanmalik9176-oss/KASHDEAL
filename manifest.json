@@ -1,7 +1,7 @@
 {
   "name": "KASHDEAL",
   "short_name": "KASHDEAL",
-  "description": "Local marketplace for Jammu & Kashmir — Buy Local, Sell Local.",
+  "description": "Local marketplace for Jammu &amp; Kashmir — Buy Local, Sell Local.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
